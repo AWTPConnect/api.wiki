@@ -1,9 +1,11 @@
-A nota fiscal de saida é um instrumento importante, por se tratar de uma formalização quanto a saida do produto e permitir gerar uma expedição.
+A nota fiscal de saída é um instrumento importante, por se tratar de uma formalização quanto a saída do produto e permitir gerar uma expedição.
 
 ### Envio de uma Nota Fiscal
 
 **Objetivo / Goals**: Incluir uma nota fiscal de Saída / Send a invoice
+
 **Endereço / Endpoint**: https://app.awmaterial.com.br/v2/nfs
+
 **Método / Method**: POST
 
 **Conteúdo a ser enviado / Payload**
