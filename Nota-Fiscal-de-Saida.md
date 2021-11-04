@@ -27,9 +27,98 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
 >*  vlIpi: Valor Total de IPI (Obrigatório) - Decimal/ Total IPI Value Invoice  - Decimal
 >*  vlIcms: Valor Total de ICMS (Obrigatório) - Decimal/ Total ICMS Value Invoice  - Decimal
 >*  itemNota: 
->>*  idProduto: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
->>*   vlTotalNf: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
+>>*  seq: Sequencia do Item na Nota (Obrigatório) - integer/ Item sequence into Invoice (Required) - String
+>>*  idProduto: Id do Produto (Obrigatório) - String / Product ID (Required) - String
+>>*  descProduto: Descrição do Produto (Obrigatório) - String / Product Description (Required) - String
+>>*  unMedida: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required) - String
+>>*  quantidade: Quantidade do Item (Obrigatório) - String / Amount (Required) - String
+>>*  vlUnit: Valor Unitário (Obrigatório) - String / Unit Value (Required) - String
+>>*  vlTotal: Valor Total (Obrigatório) - String / Total Value (Required) - String
+>>*  vlIpi: Valor do IPI (Obrigatório) - String / IPI Value (Required) - String
+>>*  vlIcms: Valor do ICMS (Obrigatório) - String / ICMS Value (Required) - String
+>>*  naturOperacaoIt: Natureza de Operação do Item (Obrigatório) - String / Operation Nature of Product (Required) - String
+>>*  obs: Observação  - String / Observation  - String
 
+**PAYLOAD**
+
+`
+{
+    "ambiente": "ambiente",
+    "nota":[
+        {
+            "idEmp": 1,
+            "nrNota":"00074",
+            "serie":"002",
+            "idCliente": 2,
+            "nrEmbarque": 123434,
+            "nrPedido": "1222200PX",
+            "daFaturamento": "2021-07-01",
+            "daEmissao": "2021-07-01",
+            "naturOperacao": "516FP",
+            "chaveNfe": "11894739284792840238409324342",
+            "daAutNfe": "2021-07-01",
+            "vlTotalNf": 123.22,
+            "vlIpi": 123.33,
+            "vlIcms": 123.33,
+            "itemNota": [
+                {
+                    "seq": 10,
+                    "idProduto": "PROD1",
+                    "descProduto": "Descrição do Produto",
+                    "unMedida": "UN",
+                    "quantidade": 12.2,
+                    "vlUnit": 12.2,
+                    "vlTotal": 12.2,
+                    "vlIpi": 12.2,
+                    "vlIcms": 12.2,
+                    "naturOperacaoIt": "516FP2",
+                    "obs": "text"
+                },
+                {
+                    "seq": 20,
+                    "idProduto": "PROD2",
+                    "descProduto": "Descrição do Produto 2",
+                    "unMedida": "UN",
+                    "quantidade": 12.2,
+                    "vlUnit": 12.2,
+                    "vlTotal": 12.2,
+                    "vlIpi": 12.2,
+                    "vlIcms": 12.2,
+                    "naturOperacaoIt": "516FP2",
+                    "obs": "text"
+                },
+                {
+                    "seq": 30,
+                    "idProduto": "PROD3",
+                    "descProduto": "Descrição do Produto 3",
+                    "unMedida": "UN",
+                    "quantidade": 12.2,
+                    "vlUnit": 12.2,
+                    "vlTotal": 12.2,
+                    "vlIpi": 12.2,
+                    "vlIcms": 12.2,
+                    "naturOperacaoIt": "516FP",
+                    "obs": "text"
+                }
+            ]
+        
+        }
+    ]
+}
+`
+
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
+
+`
+
+curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Basic YWRtaW46dGVzdGVu' \
+--header 'Cookie: PHPSESSID=otruhu9i5qega7m26kv0d3vc71' \
+--data-raw '<Conteudo no Formato json>'
+
+`
 
 ### Cancelamento da Nota Fiscal
 
