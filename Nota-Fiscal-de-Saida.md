@@ -43,6 +43,7 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
 
 `
 {
+
     "ambiente": "ambiente",
     "nota":[
         {
@@ -105,6 +106,7 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
         }
     ]
 }
+
 `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
@@ -114,7 +116,7 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
 curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'Authorization: Basic YWRtaW46dGVzdGVu' \
+--header 'Authorization: Basic xxxxxxxxxx' \
 --header 'Cookie: PHPSESSID=otruhu9i5qega7m26kv0d3vc71' \
 --data-raw '<Conteudo no Formato json>'
 
