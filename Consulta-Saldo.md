@@ -16,6 +16,7 @@
 
 Exemplo do Json:
 `{
+
     "ambiente": "ambiente",
     "saldo":[
         {
@@ -30,7 +31,9 @@ Exemplo do Json:
 }`
 
 Exemplo de uma chamada cUrl (Request):
-`curl --location --request GET 'https://app.awmaterial.com.br/v2/saldo' \
+`
+curl --location --request GET 'https://app.awmaterial.com.br/v2/saldo' \
+
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic YWRtaW46dGVzdGVu' \
@@ -49,7 +52,9 @@ Exemplo de uma chamada cUrl (Request):
 }'`
 
 Retorno da chamada (Response):
-`{
+`
+{
+
     "data": "2021-11-04 16:15:59",
     "statusCode": 200,
     "msg": [
