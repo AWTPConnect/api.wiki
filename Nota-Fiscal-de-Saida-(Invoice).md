@@ -142,7 +142,7 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
 * msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
 
 
-### Cancelamento da Nota Fiscal
+### Cancelamento da Nota Fiscal / Cancel Invoice
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
 
