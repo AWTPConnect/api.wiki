@@ -122,6 +122,26 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
 
 `
 
+**RETORNO DA API / RESPONSE**
+
+`
+
+{
+    "data": "2021-11-05 20:08:56",
+    "statusCode": 200,
+    "msg": "Gravado com Sucesso"
+}
+
+`
+
+* data: Data do retorno / Return date
+* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
+> * 200: Sucesso / Sucess
+> * 400: Erro no conteudo enviado / Bad Request
+> * 500: Serviço indisponível / Unvailable
+* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+
+
 ### Cancelamento da Nota Fiscal
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
