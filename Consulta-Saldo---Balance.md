@@ -1,20 +1,20 @@
-**Objetivo**: consultar o saldo de estoque disponível
+**Objetivo / Goals**: consultar o saldo de estoque disponível / read the balance available
 
-**Endereço**: https://app.awmaterial.com.br/v2/saldo
+**Endpoint**: https://app.awmaterial.com.br/v2/saldo
 
-**Método**: GET
+**Método / Method**: GET
 
-**Conteúdo de envio**:
-* ambiente: Nome do Ambiente que o Cliente utiliza, será enviado por ele (_Obrigatório_)
+**Conteúdo de envio / Request**:
+* ambiente: Nome do Ambiente que o Cliente utiliza, será enviado por ele (_Obrigatório_) / Name of enviroment
 * Saldo: 
-> * codItem_de: Filtro utilizado, para informar o código de item inicial. Este conteúdo deve ser do tipo String
-> * codItem_ate: Filtro utilizado, para informar o código de item Final. Este conteúdo deve ser do tipo String
-> * data_de: Filtro utilizado, para informar o data inicial referente a ultima movimentação daquele Item. Este conteúdo tem que ser do tipo datetime.
-> * data_ate: Filtro utilizado, para informar o data inicial referente a ultima movimentação daquele Item. Este conteúdo tem que ser do tipo datetime.
-> * reg_pag: Filtro utilizado, para definir os registros por paginas (Caso não informado será retornado 300 registros por pagina). Este campo tem que ser do tipo Inteiro
-> * pag: Filtro utilizado, para definir a pagina da qual você esta lendo (_Obrigatório_). Este campo tem que ser do tipo Inteiro
+> * codItem_de: Filtro utilizado, para informar o código de item inicial. (String) / Filter could be used put initial sku product
+> * codItem_ate: Filtro utilizado, para informar o código de item Final. (String) / Filter could be used put final sku product
+> * data_de: Filtro utilizado, para informar o data inicial referente a ultima movimentação daquele Item. (Datetime) / Filter could be used put initial date the last moviment od the product
+> * data_ate: Filtro utilizado, para informar o data inicial referente a ultima movimentação daquele Item. (Datetime) / Filter could be used put final date the last moviment od the product
+> * reg_pag: Filtro utilizado, para definir os registros por paginas (Caso não informado será retornado 300 registros por pagina). (Integer) / Register per page
+> * pag: Filtro utilizado, para definir a pagina da qual você esta lendo (_Obrigatório_). (Integer) / Number Page
 
-Exemplo do Json:
+**PAYLOAD**:
 `
 {
 
@@ -32,7 +32,7 @@ Exemplo do Json:
 }
 `
 
-Exemplo de uma chamada cUrl (Request):
+**CHAMADA / REQUEST**:
 
 `
 
@@ -60,7 +60,7 @@ curl --location --request GET 'https://app.awmaterial.com.br/v2/saldo'
 
 `
 
-Retorno da chamada (Response):
+**Retorno /Response**:
 
 `
 {
