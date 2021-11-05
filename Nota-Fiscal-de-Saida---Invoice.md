@@ -1,6 +1,6 @@
 A nota fiscal de saída é um instrumento importante, por se tratar de uma formalização quanto a saída do produto e permitir gerar uma expedição.
 
-### Envio de uma Nota Fiscal
+### Envio de uma Nota Fiscal / Send Invoice
 
 **Objetivo / Goals**: Incluir uma nota fiscal de Saída / Send a invoice
 
