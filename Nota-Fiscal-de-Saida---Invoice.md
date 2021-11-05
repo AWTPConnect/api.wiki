@@ -145,5 +145,52 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
 ### Cancelamento da Nota Fiscal
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
+
 **Endereço / Endpoint**: https://app.awmaterial.com.br/v2/nfs
+
 **Método / Method**: DELETE
+
+**CONTEUDO A SER ENVIADO / PAYLOAD**
+
+* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
+* nota: 
+>*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required) - Integer
+>*  nrNota: Numero da Nota fiscal (Obrigatório) - String / Invoice Number (Required) - String
+>*  serie: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
+>*  idCliente: Código do Cliente (Obrigatório) - Integer/ Client ID (Required) - String
+
+**PAYLOAD**
+
+`
+
+{
+    "ambiente": "AMBIENTE",
+    "nota":[
+        {
+            "idEmp": 1,
+            "nrNota":"00072",
+            "serie":"002",
+            "idCliente": 2 
+        }
+    ]
+}
+`
+
+**RETORNO DA API / RESPONSE**
+
+`
+
+{
+    "data": "2021-11-05 20:08:56",
+    "statusCode": 200,
+    "msg": "Gravado com Sucesso"
+}
+
+`
+
+* data: Data do retorno / Return date
+* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
+> * 200: Sucesso / Sucess
+> * 400: Erro no conteudo enviado / Bad Request
+> * 500: Serviço indisponível / Unvailable
+* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
