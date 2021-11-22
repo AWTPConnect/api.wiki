@@ -128,19 +128,95 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
 >*  idCli: Código do Cliente (Obrigatório) - Integer/ Client ID (Required)
 
 **PAYLOAD**
-`{`
-    `"ambiente": "ambiente",`
-    `"pedido":[`
-        `{`
-            `"idEmp": 1,`
-            `"nrPedido":"471",`
-            `"idCli":"1204"`
-        `},`
-        `{`
-            `"idEmp": 1,`
-            `"nrPedido":"465",`
-            `"idCli":"1802"`
-        `}`
-    `]`
-`}`
+`
+{
+    "ambiente": "itl",
+    "pedido":[
+        {
+            "idEmp": 1,
+            "nrPedido":"471",
+            "idCli":"1204"
+        },
+        {
+            "idEmp": 1,
+            "nrPedido":"465",
+            "idCli":"1802"
+        }
+    ]
+}
+`
+
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
+
+`
+
+curl --location --request GET 'https://app.awmaterial.com.br/v2/pedido' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Basic XXXXXX' \
+--data-raw '<Conteudo no Formato json>'
+
+`
+
+**RETORNO DA API / RESPONSE**
+
+`
+
+{
+    "data": "2021-11-05 20:08:56",
+    "statusCode": 200,
+    "msg": [
+        {
+            "idEmp": "1",
+            "idPedido": "471",
+            "idCli": "1204",
+            "totalSku": 7,
+            "totalPecas": 3438,
+            "pesoTotal": 1711.9360000000001,
+            "cubagemTotal": 4.6790400000000005,
+            "totalVolume": "273",
+            "picking": "Realizado",
+            "packing": "Realizado",
+            "expedicao": "Em aberto",
+            "itens": [
+                {
+                    "sku": "700001",
+                    "lote": null,
+                    "qtdSolicitada": "800.00",
+                    "qtdSeparada": "800.0000",
+                    "sitPic": "Realizado",
+                    "sitPac": "Realizado",
+                    "sitExp": "Em aberto",
+                    "pesoItem": "0.372",
+                    "pesoTotalItem": "297.6000000",
+                    "cubagemItem": "0.00192000",
+                    "cubagemTotal": 1.536
+                },
+                {
+                    "sku": "700002",
+                    "lote": null,
+                    "qtdSolicitada": "750.00",
+                    "qtdSeparada": "750.0000",
+                    "sitPic": "Realizado",
+                    "sitPac": "Realizado",
+                    "sitExp": "Em aberto",
+                    "pesoItem": "0.368",
+                    "pesoTotalItem": "276.0000000",
+                    "cubagemItem": "0.00192000",
+                    "cubagemTotal": 1.44
+                },
+                ...
+            ]
+        }
+    ]
+}
+
+`
+
+* data: Data do retorno / Return date
+* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
+> * 200: Sucesso / Sucess
+> * 400: Erro no conteudo enviado / Bad Request
+> * 500: Serviço indisponível / Unvailable
+* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
 
