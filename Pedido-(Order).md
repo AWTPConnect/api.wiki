@@ -110,3 +110,37 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
 > * 400: Erro no conteudo enviado / Bad Request
 > * 500: Serviço indisponível / Unvailable
 * msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+
+### Busca Informações de um Pedido / Check Order Details
+
+**Objetivo / Goals**: Buscar Informações de um Pedido de Venda / Check Order Details
+
+**Endereço / Endpoint**: https://app.awmaterial.com.br/v2/pedido
+
+**Método / Method**: GET
+
+**Conteúdo a ser enviado / Payload**
+
+* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
+* pedido: 
+>*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required)
+>*  nrPedido: Numero do Pedido (Obrigatório) - String / Order Number (Required)
+>*  idCli: Código do Cliente (Obrigatório) - Integer/ Client ID (Required)
+
+**PAYLOAD**
+`{`
+    `"ambiente": "ambiente",`
+    `"pedido":[`
+        `{`
+            `"idEmp": 1,`
+            `"nrPedido":"471",`
+            `"idCli":"1204"`
+        `},`
+        `{`
+            `"idEmp": 1,`
+            `"nrPedido":"465",`
+            `"idCli":"1802"`
+        `}`
+    `]`
+`}`
+
