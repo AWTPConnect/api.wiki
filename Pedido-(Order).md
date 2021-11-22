@@ -129,7 +129,9 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
 
 **PAYLOAD**
 `
+
 {
+
     "ambiente": "itl",
     "pedido":[
         {
@@ -143,7 +145,9 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
             "idCli":"1802"
         }
     ]
+
 }
+
 `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
@@ -163,6 +167,7 @@ curl --location --request GET 'https://app.awmaterial.com.br/v2/pedido' \
 `
 
 {
+
     "data": "2021-11-05 20:08:56",
     "statusCode": 200,
     "msg": [
