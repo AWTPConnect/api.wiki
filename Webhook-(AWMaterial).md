@@ -22,7 +22,8 @@ Então qual é a diferença? A diferença é que o cliente consome a API REST do
 
 ### Como enviar o conteúdo:
 
-`curl --location --request POST 'https://app.awmaterial.com.br/v2/webhook/awtp/1/produtos' \
+`
+curl --location --request POST 'https://app.awmaterial.com.br/v2/webhook/awtp/1/produtos' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
     "ambiente": "awtp",
@@ -33,4 +34,25 @@ Então qual é a diferença? A diferença é que o cliente consome a API REST do
             "idCli":"1204"
         }
     ]
-}'`
+}'
+`
+
+### Qual a resposta esperada:
+A aplicação que envia as informações receberá:
+* data: Data em que a transação foi recebida
+* statusCode: Código do resultado da transação:
+> * 200 = Sucesso, conteudo Recebido
+> * 400 = Problemas no envio (Pode ser conteúdo, tipo ou formato errado)
+> * 500 = Problemas no servidor da AWTP, por gentileza informar à AWTP por meio da abertura de um chamado ou contato com um dos executivos
+* msg: Neste conteúdo receberá o idTrans, sendo um identificador Único da chamada, utilizado para que possa conferir se o mesma foi processada ou não. Além deste ID receberá um status e informações adicionais.
+
+`
+{
+    "data": "2022-03-28 21:50:05",
+    "statusCode": 200,
+    "msg": {
+        "idTrans": "40ca10ce62da6788a245d0bb66271236",
+        "status": "success"
+    }
+}
+`
