@@ -15,7 +15,7 @@
 > * altura: Altura (decimal) / Height
 > * largura: Largura (decimal) / Width
 > * comprimento: Comprimento (decimal) / Length
-> * un: Unidade de Medida (String) / WUnit of measurement
+> * un: Unidade de Medida (String) / Unit of measurement
 > * ncm: NCM (string) / Comum Mercosul Name (Code)
 > * urlImg: URL das imagens (String) / URL Images
 
