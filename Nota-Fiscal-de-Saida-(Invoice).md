@@ -4,7 +4,7 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
 
 **Objetivo / Goals**: Incluir uma nota fiscal de Saída / Send a invoice
 
-**Endereço / Endpoint**: https://app.awmaterial.com.br/v2/nfs
+**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfs
 
 **Método / Method**: POST
 
@@ -113,7 +113,7 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
 
 `
 
-curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
+curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/nfs' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic xxxxxxxxxx' \
@@ -146,7 +146,7 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/nfs' \
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
 
-**Endereço / Endpoint**: https://app.awmaterial.com.br/v2/nfs
+**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfs
 
 **Método / Method**: DELETE
 
