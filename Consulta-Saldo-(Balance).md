@@ -1,6 +1,6 @@
 **Objetivo / Goals**: consultar o saldo de estoque disponível / read the balance available
 
-**Endpoint**: https://app.awmaterial.com.br/v2/saldo
+**Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/saldo
 
 **Método / Method**: GET
 
@@ -36,7 +36,7 @@
 
 `
 
-curl --location --request GET 'https://app.awmaterial.com.br/v2/saldo'
+curl --location --request GET 'https://api2.monitor360.com.br/awmaterial/v2/saldo'
 
 --header 'Content-Type: application/json' 
 
