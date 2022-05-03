@@ -1,5 +1,5 @@
 **Objetivo / Goals**: cria ou altera um produto / Create ou update a product
-**Endpoint**: https://app.awmaterial.com.br/v2/produtos
+**Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/produtos
 
 **Método / Method**: POST
 
@@ -46,7 +46,7 @@
 **CHAMADA / REQUEST**:
 
 `
-curl --location --request POST 'https://app.awmaterial.com.br/v2/produtos' \
+curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/produtos' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXXXXXX' \
