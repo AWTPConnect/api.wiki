@@ -4,7 +4,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 
 **Objetivo / Goals**: Incluir um Pedido de Venda / Send a order
 
-**Endereço / Endpoint**: https://app.awmaterial.com.br/v2/pedido
+**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/pedido
 
 **Método / Method**: POST
 
@@ -84,7 +84,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 
 `
 
-curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
+curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/pedido' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -115,7 +115,7 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
 
 **Objetivo / Goals**: Buscar Informações de um Pedido de Venda / Check Order Details
 
-**Endereço / Endpoint**: https://app.awmaterial.com.br/v2/pedido
+**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/pedido
 
 **Método / Method**: GET
 
@@ -154,7 +154,7 @@ curl --location --request POST 'https://app.awmaterial.com.br/v2/pedido' \
 
 `
 
-curl --location --request GET 'https://app.awmaterial.com.br/v2/pedido' \
+curl --location --request GET 'https://api2.monitor360.com.br/awmaterial/v2/pedido' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
