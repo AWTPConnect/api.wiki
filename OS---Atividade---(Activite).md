@@ -1,5 +1,5 @@
 **Objetivo / Goals**: enviar uma atividade para ser criada / send a activite to do it
-**Endpoint**: https://app.awmaterial.com.br/v2/os
+**Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/os
 
 **Método / Method**: POST
 
@@ -46,7 +46,7 @@
 **CHAMADA / REQUEST**:
 
 `
-curl --location --request POST 'https://app.awmaterial.com.br/v2/os' \
+curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/os' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXXXXXX' \
