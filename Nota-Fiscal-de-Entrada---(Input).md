@@ -141,10 +141,75 @@ curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/nfe
 > * 500: Serviço indisponível / Unvailable
 * msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
 
+### Buscar dados da Nota Fiscal Entrada / Search Invoice Input
+
+**Objetivo / Goals**: Buscar dados uma nota fiscal de Entrada / Search a input invoice
+
+**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfe
+
+**Método / Method**: GET
+
+**CONTEUDO A SER ENVIADO / PAYLOAD**
+
+* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
+* nota: 
+>*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required) - Integer
+>*  nrNota: Numero da Nota fiscal (Obrigatório) - String / Invoice Number (Required) - String
+>*  serie: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
+>*  idFornecedor: Código do Fornecedor (Obrigatório) - Integer/ Provider ID (Required) - String
+
+**PAYLOAD**
+
+`
+
+{
+    "ambiente": "AMBIENTE",
+    "nota":[
+        {
+            "idEmp": 1,
+            "nrNota":"00072",
+            "serie":"002",
+            "idFornecedor": 2 
+        }
+    ]
+}
+`
+
+**RETORNO DA API / RESPONSE**
+
+`
+
+{
+    "data": "2021-11-05 20:08:56",
+    "statusCode": 200,
+    "msg": 
+    {
+            "codItem": "1001",
+            "lote": null,
+            "nrSerie": null,
+            "daLote": null,
+            "daValid": null,
+            "qtd": "240.00",
+            "daRec": "2022-06-10",
+            "hrRec": "14:14:25",
+            "operador": "Operador",
+            "daConf": "2022-06-11"
+        }
+}
+
+`
+
+* data: Data do retorno / Return date
+* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
+> * 200: Sucesso / Sucess
+> * 400: Erro no conteudo enviado / Bad Request
+> * 500: Serviço indisponível / Unvailable
+* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+
 
 ### Cancelamento da Nota Fiscal / Cancel Invoice
 
-**Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
+**Objetivo / Goals**: Cancelar uma nota fiscal de Entrada / Cancel a invoice input
 
 **Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfe
 
