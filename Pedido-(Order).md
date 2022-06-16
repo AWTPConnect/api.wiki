@@ -132,7 +132,7 @@ curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/ped
 
 {
 
-    "ambiente": "itl",
+    "ambiente": "ambiente",
     "pedido":[
         {
             "idEmp": 1,
