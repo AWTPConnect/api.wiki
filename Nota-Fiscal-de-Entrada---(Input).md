@@ -30,6 +30,9 @@ A nota fiscal de entrada é um instrumento importante, por se tratar de uma form
 >>*  seq: Sequencia do Item na Nota (Obrigatório) - integer/ Item sequence into Invoice (Required) - String
 >>*  idProduto: Id do Produto (Obrigatório) - String / Product ID (Required) - String
 >>*  descProduto: Descrição do Produto (Obrigatório) - String / Product Description (Required) - String
+>>*  lote: ID do lote referente a este produto - String / Lote ID - String
+>>*  ValidadeLote:Data de Validade do LOTE se existir - Date (YYYY-MM-DD) / Expire Date - Date (YYYY-MM-DD)
+>>*  serie: Numero de série - String / Serial Number - String
 >>*  unMedida: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required) - String
 >>*  quantidade: Quantidade do Item (Obrigatório) - String / Amount (Required) - String
 >>*  vlUnit: Valor Unitário (Obrigatório) - String / Unit Value (Required) - String
