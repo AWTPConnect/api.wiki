@@ -13,6 +13,7 @@
 > * posOrig: Posição de Origem do produto. Esta informação deve ser enviada quando existir o Report de Produção (string) / Original Position. This data will be send when exist producting report
 > * user: Usuario (string) / User
 > * depOrig: Depósito origem do produto (String) / Original Warehouse
+> * depDest: Depósito Destino do produto (String) / Destiny Warehouse
 > * lote: Lote (string) / Lote
 > * dtValidLote: Data de Validade do Lote (date) / Valid Date Lote
 > * serie: Numero de Série do produto (string) / Serial Number of Product
@@ -31,8 +32,10 @@
             "qtd":122.0,
             "idUnid": "UN",
             "posOrig": "ACA1",
+            "posDest": "ACA1",
             "user": "admin",
             "depOrig": "61",
+            "depDest": "61",
             "lote": "20210819",
             "dtValidLote": "2022-01-01",
             "serie": "20210819",
@@ -59,8 +62,10 @@ curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/os'
             "qtd":122.0,
             "idUnid": "UN",
             "posOrig": "ACA1",
+            "posDest": "ACA1",
             "user": "admin",
             "depOrig": "61",
+            "depDest": "61",
             "lote": "20210819",
             "dtValidLote": "2022-01-01",
             "serie": "20210819",
