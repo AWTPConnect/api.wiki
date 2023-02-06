@@ -9,6 +9,10 @@
 > * idEmp: Código da Empresa. (integer) / ID Company
 > * codItem: Código do item (String) / SKU Product 
 > * qtd: Quantidade a ser realizada (decimal) / Amount to be move
+> * idAtiv: ID da atividade a ser realizada (string) / Activit ID to be done
+> >  SEP - SEPARAÇÃO
+> >  ARM - ARMAZENAGEM
+> >  REP - TRANSFERENCIA
 > * idUnid: Código da Unidade de Medida (String) / United Measure
 > * posOrig: Posição de Origem do produto. Esta informação deve ser enviada quando existir o Report de Produção (string) / Original Position. This data will be send when exist producting report
 > * user: Usuario (string) / User
@@ -30,6 +34,7 @@
             "idEmp": 1,
             "codItem":"157.148.5C",
             "qtd":122.0,
+            "idAtiv": "SEP",
             "idUnid": "UN",
             "posOrig": "ACA1",
             "posDest": "ACA1",
