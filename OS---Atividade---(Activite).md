@@ -27,13 +27,12 @@
 **PAYLOAD**:
 `
 {
-
     "ambiente": "ambiente",
-     "os":[
+    "os": [
         {
             "idEmp": 1,
-            "codItem":"157.148.5C",
-            "qtd":122.0,
+            "codItem": "157.148.5C",
+            "qtd": 122.0,
             "idAtiv": "SEP",
             "idUnid": "UN",
             "posOrig": "ACA1",
@@ -45,7 +44,18 @@
             "dtValidLote": "2022-01-01",
             "serie": "20210819",
             "pedido": "PPP3234",
-            "etiqueta": "ET1"
+            "etiqueta": "ET1",
+            "diamExt": "12.700",
+            "diamExt2": "0.000",
+            "espessura": "0.900",
+            "matPrima": null,
+            "fabricante": null,
+            "barcode": null,
+            "sitInsp": null,
+            "comprimento": "6000.000",
+            "data": "2023-03-29",
+            "nrNf": null,
+            "situacaoInspecao": null
         }
     ]
 }
@@ -59,7 +69,7 @@ curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/os'
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXXXXXX' \
 --data-raw '{
-    "ambiente": "itl",
+    "ambiente": "AMBIENTE",
     "os":[
         {
             "idEmp": 1,
