@@ -56,3 +56,14 @@ A aplicação que envia as informações receberá:
     }
 }
 `
+
+### Quais são as configurações necessário para configurar no OMIE:
+
+* Pedido de Venda: https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/pedido 
+> * Habilitar as funções de Incluir, alterar e alterar etapa
+
+* Produto: https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/produto 
+> * Habilitar as funções de Incluir e alterar
+
+* https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/pedComp
+> * Habilitar as funções de Incluir, alterar e alterar etapa
