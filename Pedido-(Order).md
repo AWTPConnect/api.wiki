@@ -32,18 +32,25 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >>*  idUn: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required)
 >>*  qtd: Quantidade do Item (Obrigatório) - String / Amount (Required)
 >>*  obsIt: Observação  - String / Observation
+>*  volume: 
+>>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
+>>*  barcode: Código de barra do pacote - String / Barcode package
+>>*  peso: peso (Obrigatório) - Float / Weight  (Required)
+>>*  altura: altura (Obrigatório) - Float / Height  (Required)
+>>*  largura: largura (Obrigatório) - Float / Width (Required)
+>>*  comprimento: comprimento (Obrigatório) - Float / Length(Required)
+>>*  obs: Observação  - String / Observation
 
 **PAYLOAD**
 
 `
 {
-
     "ambiente": "ambiente",
-    "pedido":[
+    "pedido": [
         {
             "idEmp": 1,
-            "nrPedido":"00074",
-            "idCli":"002",
+            "nrPedido": "00074",
+            "idCli": "002",
             "nomeCliente": "EVANDRO",
             "daEntrega": "2021-08-19",
             "daPedido": "2021-08-19",
@@ -72,12 +79,22 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
                     "idUn": "UN",
                     "obsIt": "OBS Item"
                 }
+            ],
+            "volume": [
+                {
+                    "seq": 1,
+                    "barcode": "skdfhsdkjffkjlsdgfnskcvncxlkçjvl",
+                    "peso": 0.000,
+                    "altura": 0.000,
+                    "largura": 0.001,
+                    "comprimento": 0.001,
+                    "chaveNfe": "111111111111111111111111111111111111111111111",
+                    "obs": ""
+                }
             ]
-        
         }
     ]
 }
-
 `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
