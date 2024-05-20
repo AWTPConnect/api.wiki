@@ -23,6 +23,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >*  qtdPc: Quantidade total de Peças (Obrigatório) - Decimal/ Total quantity of peaces (Required)
 >*  obs: Observação - string/ Observation
 >*  nrColeta: Id Coleta - string/ Pickup Id
+>*  validaEstoque: Valida Estoque - boolean/ Check Storage
 >*  itemPedido: 
 >>*  nrEntrega: Numero da Entrega - String/ Delivery Number (Required) - String
 >>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
@@ -58,6 +59,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
             "qtdPc": "12",
             "obs": "OBS PEDIDO",
             "nrColeta": "516FP",
+            "validaEstoque": true,
             "itemPedido": [
                 {
                     "nrEntrega": "nr2",
