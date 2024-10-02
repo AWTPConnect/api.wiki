@@ -24,6 +24,15 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >*  obs: Observação - string/ Observation
 >*  nrColeta: Id Coleta - string/ Pickup Id
 >*  validaEstoque: Valida Estoque - boolean/ Check Storage
+>*  cliente: 
+>>*  nome: Razão social - String/ Client Name (Required) - String
+>>*  endereco: Endereço - String/ Address (Required) - String
+>>*  nrEnd: Numero do Endereço - String/ Address Number (Required) - String
+>>*  cep: CEP - String/ Zipcode (Required) - String
+>>*  bairro: Bairro - String/ Neighborhood (Required) - String
+>>*  cidade: Cidade - String/ City (Required) - String
+>>*  estado: Estado - String/ State (Required) - String
+>>*  codigo: Código do Cliente - String/ Id Client (Required) - String
 >*  itemPedido: 
 >>*  nrEntrega: Numero da Entrega - String/ Delivery Number (Required) - String
 >>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
