@@ -24,7 +24,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >*  obs: Observação - string/ Observation
 >*  nrColeta: Id Coleta - string/ Pickup Id
 >*  validaEstoque: Valida Estoque - boolean/ Check Storage
->*  cliente: 
+>*  cliente (Lista não obrigatória, porém se enviar estar atento aos requisitos obrigatórios)
 >>*  nome: Razão social - String/ Client Name (Required) - String
 >>*  endereco: Endereço - String/ Address (Required) - String
 >>*  nrEnd: Numero do Endereço - String/ Address Number (Required) - String
@@ -42,7 +42,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >>*  idUn: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required)
 >>*  qtd: Quantidade do Item (Obrigatório) - String / Amount (Required)
 >>*  obsIt: Observação  - String / Observation
->*  volume: 
+>*  volume (Lista não obrigatória, porém se enviar estar atento aos requisitos obrigatórios) 
 >>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
 >>*  barcode: Código de barra do pacote - String / Barcode package
 >>*  peso: peso (Obrigatório) - Float / Weight  (Required)
@@ -69,6 +69,17 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
             "obs": "OBS PEDIDO",
             "nrColeta": "516FP",
             "validaEstoque": true,
+            "cliente": [
+                {
+                    "nome": "XXXXX",
+                    "endereco": "XXXXXX",
+                    "cep": "XXXXXX",
+                    "nrEnd": "XXXXXX",
+                    "bairro": "XXXXXX",
+                    "cidade": "XXXXXX",
+                    "estado": "XXXXXX"
+                }
+            ],
             "itemPedido": [
                 {
                     "nrEntrega": "nr2",
