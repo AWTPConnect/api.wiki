@@ -21,6 +21,7 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
 >*  daPedido: Data de emissão do pedido (Obrigatório) - Date/ Order Date Emission (Required)
 >*  qtdSku: Quantidade de Itens (Obrigatório) - Integer/ Item Quantity (Required)
 >*  qtdPc: Quantidade total de Peças (Obrigatório) - Decimal/ Total quantity of peaces (Required)
+>*  codDepos: Código do Deposito (Obrigatório) - String / Warehouse (Required)
 >*  obs: Observação - string/ Observation
 >*  nrColeta: Id Coleta - string/ Pickup Id
 >*  validaEstoque: Valida Estoque - boolean/ Check Storage
