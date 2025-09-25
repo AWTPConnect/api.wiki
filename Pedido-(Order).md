@@ -1,60 +1,45 @@
-Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoint has to target operation control to the ORDER.
+# API de Pedidos / Orders API
+
+Este Endpoint tem como objetivo controlar as operações de Pedido.
+This endpoint has to target operation control to the ORDER.
+
+---
 
 ### Envio de um Pedido / Send Order
 
-**Objetivo / Goals**: Incluir um Pedido de Venda / Send a order
+**Objetivo / Goals**: Incluir um Pedido de Venda. / Send a sales order.
 
-**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/pedido
+**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/pedido`
 
-**Método / Method**: POST
+**Método / Method**: `POST`
 
 **Conteúdo a ser enviado / Payload**
 
-* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
-* pedido: 
->*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required)
->*  nrPedido: Numero do Pedido (Obrigatório) - String / Order Number (Required)
->*  idCli: Código do Cliente (Obrigatório) - Integer/ Client ID (Required)
->*  nomeCliente: Neste campo deve ser informado o CNPJ - String / Fiscal Document like CPF or CNPJ
->*  daEntrega: Data da Entrega (Obrigatório) - Date/ Delivery Date (Required)
->*  daFaturamento: Data em que a nota foi Faturada (Obrigatório) - Date/ Invoice Date (Required)
->*  daPedido: Data de emissão do pedido (Obrigatório) - Date/ Order Date Emission (Required)
->*  qtdSku: Quantidade de Itens (Obrigatório) - Integer/ Item Quantity (Required)
->*  qtdPc: Quantidade total de Peças (Obrigatório) - Decimal/ Total quantity of peaces (Required)
->*  codDepos: Código do Deposito (Obrigatório) - String / Warehouse (Required)
->*  obs: Observação - string/ Observation
->*  nrColeta: Id Coleta - string/ Pickup Id
->*  validaEstoque: Valida Estoque - boolean/ Check Storage
->*  cliente (Lista não obrigatória, porém se enviar estar atento aos requisitos obrigatórios)
->>*  nome: Razão social - String/ Client Name (Required) - String
->>*  endereco: Endereço - String/ Address (Required) - String
->>*  nrEnd: Numero do Endereço - String/ Address Number (Required) - String
->>*  cep: CEP - String/ Zipcode (Required) - String
->>*  bairro: Bairro - String/ Neighborhood (Required) - String
->>*  cidade: Cidade - String/ City (Required) - String
->>*  estado: Estado - String/ State (Required) - String
->>*  codigo: Código do Cliente - String/ Id Client (Required) - String
->*  itemPedido: 
->>*  nrEntrega: Numero da Entrega - String/ Delivery Number (Required) - String
->>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
->>*  seqRec: Sequencia da recepção do Item no Pedido - Integer/ Item sequence receive into Invoice
->>*  codItem: Id do Produto (Obrigatório) - String / Product ID (Required)
->>*  lote: ID do LOTE (Obrigatório) - String / Lote ID (Required)
->>*  idUn: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required)
->>*  qtd: Quantidade do Item (Obrigatório) - String / Amount (Required)
->>*  obsIt: Observação  - String / Observation
->*  volume (Lista não obrigatória, porém se enviar estar atento aos requisitos obrigatórios) 
->>*  seq: Sequencia do Item do Pedido (Obrigatório) - Integer/ Item sequence into Order (Required)
->>*  barcode: Código de barra do pacote - String / Barcode package
->>*  peso: peso (Obrigatório) - Float / Weight  (Required)
->>*  altura: altura (Obrigatório) - Float / Height  (Required)
->>*  largura: largura (Obrigatório) - Float / Width (Required)
->>*  comprimento: comprimento (Obrigatório) - Float / Length(Required)
->>*  obs: Observação  - String / Observation
+| Campo / Field           | Descrição / Description                                                                   | Tipo / Type       |
+| ----------------------- | ----------------------------------------------------------------------------------------- | ----------------- |
+| `ambiente`              | Nome do ambiente do cliente (Obrigatório) / Client's environment name (Required)          | `String`          |
+| `pedido`                | Lista contendo os pedidos (Obrigatório) / List containing the orders (Required)           | `Array<Object>`   |
+| `pedido[].idEmp`         | Código da Empresa (Obrigatório) / Company ID (Required)                                   | `Integer`         |
+| `pedido[].nrPedido`      | Número do Pedido (Obrigatório) / Order Number (Required)                                  | `String`          |
+| `pedido[].idCli`         | Código do Cliente (Obrigatório) / Client ID (Required)                                    | `Integer`         |
+| `pedido[].nomeCliente`   | CNPJ ou CPF do cliente / Fiscal Document like CNPJ or CPF                                 | `String`          |
+| `pedido[].daEntrega`     | Data da Entrega (Obrigatório) / Delivery Date (Required)                                  | `Date` (YYYY-MM-DD) |
+| `pedido[].daFaturamento` | Data em que a nota foi Faturada (Obrigatório) / Invoice Date (Required)                   | `Date` (YYYY-MM-DD) |
+| `pedido[].daPedido`      | Data de emissão do pedido (Obrigatório) / Order Emission Date (Required)                  | `Date` (YYYY-MM-DD) |
+| `pedido[].qtdSku`        | Quantidade de Itens distintos (Obrigatório) / Distinct Items Quantity (Required)          | `Integer`         |
+| `pedido[].qtdPc`         | Quantidade total de Peças (Obrigatório) / Total quantity of pieces (Required)             | `Decimal`         |
+| `pedido[].codDepos`      | Código do Depósito (Obrigatório) / Warehouse Code (Required)                              | `String`          |
+| `pedido[].obs`           | Observação do pedido / Order Observation                                                  | `String`          |
+| `pedido[].nrColeta`      | ID da Coleta / Pickup ID                                                                  | `String`          |
+| `pedido[].validaEstoque` | Se `true`, valida o estoque antes de inserir / If `true`, checks stock before inserting | `Boolean`         |
+| `pedido[].cliente`       | Dados de endereço do cliente / Client address data                                        | `Array<Object>`   |
+| `pedido[].itemPedido`    | Lista de itens do pedido (Obrigatório) / List of order items (Required)                   | `Array<Object>`   |
+| `pedido[].volume`        | Lista de volumes/pacotes do pedido / List of order packages/volumes                       | `Array<Object>`   |
 
-**PAYLOAD**
 
-`
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+
+```json
 {
     "ambiente": "ambiente",
     "pedido": [
@@ -91,16 +76,6 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
                     "qtd": 5,
                     "idUn": "UN",
                     "obsIt": "OBS Item"
-                },
-                {
-                    "nrEntrega": "nr2",
-                    "seq": "20",
-                    "seqRec": "20",
-                    "codItem": "XXX013",
-                    "lote": "90hsfisufd",
-                    "qtd": 7,
-                    "idUn": "UN",
-                    "obsIt": "OBS Item"
                 }
             ],
             "volume": [
@@ -118,60 +93,55 @@ Este Endpoint tem como objetivo controlar as operações de Pedido / This endpoi
         }
     ]
 }
-`
+```
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
-
-`
-
-curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/pedido' \
+```bash
+curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/pedido](https://api2.monitor360.com.br/awmaterial/v2/pedido)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
 --data-raw '<Conteudo no Formato json>'
-
-`
+```
 
 **RETORNO DA API / RESPONSE**
-
-`
-
+```json
 {
     "data": "2021-11-05 20:08:56",
     "statusCode": 200,
     "msg": "Gravado com Sucesso"
 }
+```
+* `data`: Data do retorno / Return date
+* `statusCode`: Semelhante ao HTTP Status Code / Like HTTP status code.
+    > * `200`: Sucesso / Success
+    > * `400`: Erro no conteúdo enviado / Bad Request
+    > * `500`: Serviço indisponível / Unavailable
+* `msg`: Descrição do resultado / Result description.
 
-`
-
-* data: Data do retorno / Return date
-* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
-> * 200: Sucesso / Sucess
-> * 400: Erro no conteudo enviado / Bad Request
-> * 500: Serviço indisponível / Unvailable
-* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+---
 
 ### Busca Informações de um Pedido / Check Order Details
 
-**Objetivo / Goals**: Buscar Informações de um Pedido de Venda / Check Order Details
+**Objetivo / Goals**: Buscar informações detalhadas de um ou mais Pedidos de Venda. / Check detailed information for one or more Sales Orders.
 
-**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/pedido
+**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/pedido`
 
-**Método / Method**: GET
+**Método / Method**: `GET`
 
 **Conteúdo a ser enviado / Payload**
 
-* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
-* pedido: 
->*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required)
->*  nrPedido: Numero do Pedido (Obrigatório) - String / Order Number (Required)
->*  idCli: Código do Cliente (Obrigatório) - Integer/ Client ID (Required)
+| Campo / Field      | Descrição / Description                                                          | Tipo / Type     |
+| ------------------ | -------------------------------------------------------------------------------- | --------------- |
+| `ambiente`         | Nome do ambiente do cliente (Obrigatório) / Client's environment name (Required) | `String`        |
+| `pedido`           | Lista contendo os pedidos para consulta (Obrigatório) / List of orders (Required) | `Array<Object>` |
+| `pedido[].idEmp`    | Código da Empresa (Obrigatório) / Company ID (Required)                          | `Integer`       |
+| `pedido[].nrPedido` | Número do Pedido (Obrigatório) / Order Number (Required)                         | `String`        |
+| `pedido[].idCli`    | Código do Cliente (Obrigatório) / Client ID (Required)                           | `Integer`       |
 
-**PAYLOAD**
-`
-
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+```json
 {
-
     "ambiente": "ambiente",
     "pedido":[
         {
@@ -185,29 +155,24 @@ curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/ped
             "idCli":"1802"
         }
     ]
-
 }
-
-`
+```
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
-
-`
-
-curl --location --request GET 'https://api2.monitor360.com.br/awmaterial/v2/pedido' \
+```bash
+curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/pedido](https://api2.monitor360.com.br/awmaterial/v2/pedido)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
 --data-raw '<Conteudo no Formato json>'
-
-`
+```
 
 **RETORNO DA API / RESPONSE**
 
-`
-
+O campo `msg` conterá uma lista com o detalhe de cada pedido encontrado.
+The `msg` field will contain a list with the details of each order found.
+```json
 {
-
     "data": "2021-11-05 20:08:56",
     "statusCode": 200,
     "msg": [
@@ -217,51 +182,135 @@ curl --location --request GET 'https://api2.monitor360.com.br/awmaterial/v2/pedi
             "idCli": "1204",
             "totalSku": 7,
             "totalPecas": 3438,
-            "pesoTotal": 1711.9360000000001,
-            "cubagemTotal": 4.6790400000000005,
-            "totalVolume": "273",
             "picking": "Realizado",
             "packing": "Realizado",
             "expedicao": "Em aberto",
             "itens": [
                 {
                     "sku": "700001",
-                    "lote": null,
                     "qtdSolicitada": "800.00",
                     "qtdSeparada": "800.0000",
-                    "sitPic": "Realizado",
-                    "sitPac": "Realizado",
-                    "sitExp": "Em aberto",
-                    "pesoItem": "0.372",
-                    "pesoTotalItem": "297.6000000",
-                    "cubagemItem": "0.00192000",
-                    "cubagemTotal": 1.536
-                },
-                {
-                    "sku": "700002",
-                    "lote": null,
-                    "qtdSolicitada": "750.00",
-                    "qtdSeparada": "750.0000",
-                    "sitPic": "Realizado",
-                    "sitPac": "Realizado",
-                    "sitExp": "Em aberto",
-                    "pesoItem": "0.368",
-                    "pesoTotalItem": "276.0000000",
-                    "cubagemItem": "0.00192000",
-                    "cubagemTotal": 1.44
-                },
-                ...
+                    "sitPic": "Realizado"
+                }
             ]
         }
     ]
 }
+```
 
-`
+---
 
-* data: Data do retorno / Return date
-* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
-> * 200: Sucesso / Sucess
-> * 400: Erro no conteudo enviado / Bad Request
-> * 500: Serviço indisponível / Unvailable
-* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+### **(NOVO) Geração de Ordem de Serviço (Separa Pedido) / Generate Service Order (Picking)**
 
+**Objetivo / Goals**: Gerar as Ordens de Serviço (tarefas de separação) para um ou mais Pedidos de Venda. / Generate the Service Orders (picking tasks) for one or more Sales Orders.
+
+**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/separaPedido`
+
+**Método / Method**: `POST`
+
+**Conteúdo a ser enviado / Payload**
+
+| Campo / Field        | Descrição / Description                                                                   | Tipo / Type     |
+| -------------------- | ----------------------------------------------------------------------------------------- | --------------- |
+| `ambiente`           | Nome do ambiente do cliente (Obrigatório) / Client's environment name (Required)          | `String`        |
+| `pedido`             | Lista de pedidos para gerar a separação (Obrigatório) / List of orders (Required)         | `Array<Object>` |
+| `pedido[].idEmp`      | Código da Empresa (Obrigatório) / Company ID (Required)                                   | `Integer`       |
+| `pedido[].nrPedido`   | Numero do Pedido (Obrigatório) / Order Number (Required)                                  | `String`        |
+| `pedido[].prioridade` | Prioridade da Ordem de Serviço (Obrigatório) / Service Order Priority (Required)          | `String`        |
+| `pedido[].deposito`   | Código do Depósito de onde o material será separado (Obrigatório) / Warehouse code (Required) | `String`        |
+
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+```json
+{
+    "ambiente": "wms_century",
+    "pedido": [
+        {
+            "idEmp": 1,
+            "nrPedido": "qeqwe",
+            "prioridade": "1",
+            "deposito": "CTB"
+        },
+        {
+            "idEmp": 1,
+            "nrPedido": "qrwerqereq",
+            "prioridade": "1",
+            "deposito": "CTB"
+        }
+    ]
+}
+```
+
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
+```bash
+curl --location '[https://api2.monitor360.com.br/awmaterial/v2/separaPedido](https://api2.monitor360.com.br/awmaterial/v2/separaPedido)' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Basic XXXXXX' \
+--data-raw '{
+    "ambiente": "wms_century",
+    "pedido": [
+        {
+            "idEmp": 1,
+            "nrPedido": "qeqwe",
+            "prioridade": "1",
+            "deposito": "CTB"
+        }
+    ]
+}'
+```
+
+**RETORNO DA API / RESPONSE**
+
+| Campo / Field                       | Descrição / Description                                                              | Tipo / Type     |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+| `data`                              | Data e hora do retorno / Return date and time                                        | `String`        |
+| `statusCode`                        | Código de status da requisição / Request status code                                 | `Integer`       |
+| `msg`                               | Lista com o resultado geral do processamento. / List with the general result.        | `Array<Object>` |
+| `msg[].cod`                          | Código interno de controle. / Internal control code.                                 | `Integer`       |
+| `msg[].seq`                          | Sequencial interno de controle. / Internal control sequence.                         | `Integer`       |
+| `msg[].msg`                          | Lista com o resultado para cada pedido enviado. / List with the result for each order. | `Array<Object>` |
+| `msg[].msg[].resultado`              | Objeto com o status final para o pedido. / Object with the final status for the order. | `Object`        |
+| `msg[].msg[].resultado.status`       | Status (`sucesso`, `aviso`, `erro`) / Status (`success`, `warning`, `error`)         | `String`        |
+| `msg[].msg[].resultado.mensagem`     | Mensagem descritiva do resultado. / Descriptive message of the result.               | `String`        |
+
+> * **Status Code `200`**: Sucesso / Success
+> * **Status Code `400`**: Erro no conteúdo enviado / Bad Request
+> * **Status Code `500`**: Serviço indisponível / Unavailable
+
+**EXEMPLO DE RETORNO / RESPONSE EXAMPLE**
+```json
+{
+    "data": "2025-09-24 23:44:10",
+    "statusCode": 200,
+    "msg": [
+        {
+            "cod": 10,
+            "seq": 10,
+            "msg": [
+                {
+                    "pedido": 1,
+                    "nrPedido": "qeqwe",
+                    "prioridade": "1",
+                    "deposito": "CTB",
+                    "usuario": "wms.api",
+                    "resultado": {
+                        "status": "aviso",
+                        "mensagem": "Pedido não identificado ou já processado."
+                    }
+                },
+                {
+                    "pedido": 1,
+                    "nrPedido": "qrwerqereq",
+                    "prioridade": "1",
+                    "deposito": "CTB",
+                    "usuario": "wms.api",
+                    "resultado": {
+                        "status": "sucesso",
+                        "mensagem": "Pedido qrwerqereq teve suas O.S. criadas com sucesso!"
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
