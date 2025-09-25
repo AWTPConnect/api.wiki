@@ -1,55 +1,62 @@
-A nota fiscal de saída é um instrumento importante, por se tratar de uma formalização quanto a saída do produto e permitir gerar uma expedição.
+# API de Nota Fiscal de Saída / Outbound Invoice API
 
-### Envio de uma Nota Fiscal / Send Invoice
+Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saída, que formalizam a expedição de produtos.
 
-**Objetivo / Goals**: Incluir uma nota fiscal de Saída / Send a invoice
+---
 
-**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfs
+### Envio de uma Nota Fiscal de Saída / Send Outbound Invoice
 
-**Método / Method**: POST
+**Objetivo / Goals**: Incluir uma nota fiscal de Saída para associar a uma expedição. / Send an outbound invoice to be associated with a shipment.
+
+**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfs`
+
+**Método / Method**: `POST`
 
 **Conteúdo a ser enviado / Payload**
 
-* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
-* nota: 
->*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required) - Integer
->*  nrNota: Numero da Nota fiscal (Obrigatório) - String / Invoice Number (Required) - String
->*  serie: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
->*  idCliente: Código do Cliente (Obrigatório) - Integer/ Client ID (Required) - String
->*  nrEmbarque: Numero do Embarque da Nota - String / Boarding Number - String
->*  nrPedido: Numero do Pedido de Venda (Obrigatório) - String / Order Number (Required) - String
->*  daFaturamento: Data em que a nota foi Faturada (Obrigatório) - Date/ Invoice Date (Required) - String
->*  daEmissao: Data de emissão da Nota (Obrigatório) - Datw/ Invoice Date Emission (Required) - String
->*  naturOperacao: Natureza de Operação (Obrigatório) - String / Operation Nature (Required) - String
->*  chaveNfe: Chave da Nota fiscal (Obrigatório) - String / Invoice Key (Required) - String
->*  daAutNfe: Data da autorização da Nota - Date/ Invoice Key Date (Required) - String
->*  vlTotalNf: Valor total da Nota (Obrigatório) - Decimal/ Total value Invoice  - Decimal
->*  vlIpi: Valor Total de IPI (Obrigatório) - Decimal/ Total IPI Value Invoice  - Decimal
->*  vlIcms: Valor Total de ICMS (Obrigatório) - Decimal/ Total ICMS Value Invoice  - Decimal
->*  itemNota: 
->>*  seq: Sequencia do Item na Nota (Obrigatório) - integer/ Item sequence into Invoice (Required) - String
->>*  idProduto: Id do Produto (Obrigatório) - String / Product ID (Required) - String
->>*  descProduto: Descrição do Produto (Obrigatório) - String / Product Description (Required) - String
->>*  unMedida: Unidade de Medida do Produto (Obrigatório) - String / Unit of measurement (Required) - String
->>*  quantidade: Quantidade do Item (Obrigatório) - String / Amount (Required) - String
->>*  vlUnit: Valor Unitário (Obrigatório) - String / Unit Value (Required) - String
->>*  vlTotal: Valor Total (Obrigatório) - String / Total Value (Required) - String
->>*  vlIpi: Valor do IPI (Obrigatório) - String / IPI Value (Required) - String
->>*  vlIcms: Valor do ICMS (Obrigatório) - String / ICMS Value (Required) - String
->>*  naturOperacaoIt: Natureza de Operação do Item (Obrigatório) - String / Operation Nature of Product (Required) - String
->>*  obs: Observação  - String / Observation  - String
+| Campo / Field                   | Descrição / Description                                                                   | Tipo / Type       |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ----------------- |
+| `ambiente`                      | Nome do ambiente do cliente (Obrigatório) / Client's environment name (Required)          | `String`          |
+| `nota`                          | Lista contendo as notas fiscais (Obrigatório) / List containing the invoices (Required)     | `Array<Object>`   |
+| **Cabeçalho da Nota / Invoice Header** | | |
+| `nota[].idEmp`                   | Código da Empresa (Obrigatório) / Company ID (Required)                                   | `Integer`         |
+| `nota[].nrNota`                  | Número da Nota Fiscal (Obrigatório) / Invoice Number (Required)                           | `String`          |
+| `nota[].serie`                   | Série da Nota Fiscal (Obrigatório) / Invoice Series (Required)                            | `String`          |
+| `nota[].idCliente`                | Código do Cliente (Obrigatório) / Client ID (Required)                                    | `Integer`         |
+| `nota[].nrEmbarque`              | Número do Embarque da Nota / Boarding Number                                              | `String`          |
+| `nota[].nrPedido`                | Número do Pedido de Venda (Obrigatório) / Order Number (Required)                         | `String`          |
+| `nota[].daFaturamento`           | Data de Faturamento da Nota (Obrigatório) / Invoice Billing Date (Required)               | `Date` (YYYY-MM-DD) |
+| `nota[].daEmissao`                | Data de Emissão da Nota (Obrigatório) / Invoice Emission Date (Required)                  | `Date` (YYYY-MM-DD) |
+| `nota[].naturOperacao`           | Natureza de Operação (CFOP) (Obrigatório) / Operation Nature (CFOP) (Required)            | `String`          |
+| `nota[].chaveNfe`                | Chave da Nota Fiscal Eletrônica (44 dígitos) (Obrigatório) / Invoice Key (44 digits) (Required) | `String`          |
+| `nota[].daAutNfe`                | Data da autorização da Nota / Invoice Authorization Date                                  | `Date` (YYYY-MM-DD) |
+| `nota[].vlTotalNf`               | Valor total da Nota (Obrigatório) / Total value Invoice (Required)                        | `Decimal`         |
+| `nota[].vlIpi`                   | Valor Total de IPI (Obrigatório) / Total IPI Value (Required)                             | `Decimal`         |
+| `nota[].vlIcms`                  | Valor Total de ICMS (Obrigatório) / Total ICMS Value (Required)                           | `Decimal`         |
+| **Itens da Nota / Invoice Items** | | |
+| `nota[].itemNota`                | Lista de itens da nota (Obrigatório) / List of invoice items (Required)                   | `Array<Object>`   |
+| `nota[].itemNota[].seq`          | Sequência do Item na Nota (Obrigatório) / Item sequence in Invoice (Required)             | `Integer`         |
+| `nota[].itemNota[].idProduto`     | ID do Produto (SKU) (Obrigatório) / Product ID (SKU) (Required)                           | `String`          |
+| `nota[].itemNota[].descProduto`  | Descrição do Produto (Obrigatório) / Product Description (Required)                       | `String`          |
+| `nota[].itemNota[].unMedida`     | Unidade de Medida (UN, CX, etc) (Obrigatório) / Unit of Measurement (Required)            | `String`          |
+| `nota[].itemNota[].quantidade`   | Quantidade do Item (Obrigatório) / Item Quantity (Required)                               | `Decimal`         |
+| `nota[].itemNota[].vlUnit`       | Valor Unitário (Obrigatório) / Unit Value (Required)                                      | `Decimal`         |
+| `nota[].itemNota[].vlTotal`      | Valor Total do item (Obrigatório) / Item Total Value (Required)                           | `Decimal`         |
+| `nota[].itemNota[].vlIpi`        | Valor do IPI do item (Obrigatório) / Item IPI Value (Required)                            | `Decimal`         |
+| `nota[].itemNota[].vlIcms`       | Valor do ICMS do item (Obrigatório) / Item ICMS Value (Required)                          | `Decimal`         |
+| `nota[].itemNota[].naturOperacaoIt` | Natureza de Operação do Item (CFOP) (Obrigatório) / Item Operation Nature (Required)    | `String`          |
+| `nota[].itemNota[].obs`          | Observação do item / Item Observation                                                     | `String`          |
 
-**PAYLOAD**
 
-`
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+```json
 {
-
     "ambiente": "ambiente",
-    "nota":[
+    "nota": [
         {
             "idEmp": 1,
-            "nrNota":"00074",
-            "serie":"002",
+            "nrNota": "00074",
+            "serie": "002",
             "idCliente": 2,
             "nrEmbarque": 123434,
             "nrPedido": "1222200PX",
@@ -74,123 +81,103 @@ A nota fiscal de saída é um instrumento importante, por se tratar de uma forma
                     "vlIcms": 12.2,
                     "naturOperacaoIt": "516FP2",
                     "obs": "text"
-                },
-                {
-                    "seq": 20,
-                    "idProduto": "PROD2",
-                    "descProduto": "Descrição do Produto 2",
-                    "unMedida": "UN",
-                    "quantidade": 12.2,
-                    "vlUnit": 12.2,
-                    "vlTotal": 12.2,
-                    "vlIpi": 12.2,
-                    "vlIcms": 12.2,
-                    "naturOperacaoIt": "516FP2",
-                    "obs": "text"
-                },
-                {
-                    "seq": 30,
-                    "idProduto": "PROD3",
-                    "descProduto": "Descrição do Produto 3",
-                    "unMedida": "UN",
-                    "quantidade": 12.2,
-                    "vlUnit": 12.2,
-                    "vlTotal": 12.2,
-                    "vlIpi": 12.2,
-                    "vlIcms": 12.2,
-                    "naturOperacaoIt": "516FP",
-                    "obs": "text"
                 }
             ]
-        
         }
     ]
 }
-
-`
+```
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
-
-`
-
-curl --location --request POST 'https://api2.monitor360.com.br/awmaterial/v2/nfs' \
+```bash
+curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/nfs](https://api2.monitor360.com.br/awmaterial/v2/nfs)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'Authorization: Basic xxxxxxxxxx' \
---header 'Cookie: PHPSESSID=otruhu9i5qega7m26kv0d3vc71' \
+--header 'Authorization: Basic XXXXXX' \
 --data-raw '<Conteudo no Formato json>'
-
-`
+```
 
 **RETORNO DA API / RESPONSE**
-
-`
-
+```json
 {
-    "data": "2021-11-05 20:08:56",
+    "data": "2025-09-24 23:55:00",
     "statusCode": 200,
     "msg": "Gravado com Sucesso"
 }
+```
+* `data`: Data do retorno / Return date
+* `statusCode`: Semelhante ao HTTP Status Code / Like HTTP status code.
+    > * `200`: Sucesso / Success
+    > * `400`: Erro no conteúdo enviado / Bad Request
+    > * `500`: Serviço indisponível / Unavailable
+* `msg`: Descrição do resultado / Result description.
 
-`
+---
 
-* data: Data do retorno / Return date
-* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
-> * 200: Sucesso / Sucess
-> * 400: Erro no conteudo enviado / Bad Request
-> * 500: Serviço indisponível / Unvailable
-* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+### Cancelamento de Nota Fiscal de Saída / Cancel Outbound Invoice
 
+**Objetivo / Goals**: Cancelar uma nota fiscal de Saída que já foi enviada. / Cancel an outbound invoice that has already been sent.
 
-### Cancelamento da Nota Fiscal / Cancel Invoice
+**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfs`
 
-**Objetivo / Goals**: Cancelar uma nota fiscal de Saída / Cancel a invoice
+**Método / Method**: `DELETE`
 
-**Endereço / Endpoint**: https://api2.monitor360.com.br/awmaterial/v2/nfs
+**Conteúdo a ser enviado / Payload**
 
-**Método / Method**: DELETE
+| Campo / Field   | Descrição / Description                                                          | Tipo / Type     |
+| --------------- | -------------------------------------------------------------------------------- | --------------- |
+| `ambiente`      | Nome do ambiente do cliente (Obrigatório) / Client's environment name (Required) | `String`        |
+| `nota`          | Lista contendo os filtros da nota (Obrigatório) / List of invoice filters (Required) | `Array<Object>` |
+| `nota[].idEmp`  | Código da Empresa (Obrigatório) / Company ID (Required)                          | `Integer`       |
+| `nota[].nrNota` | Número da Nota Fiscal (Obrigatório) / Invoice Number (Required)                  | `String`        |
+| `nota[].serie`  | Série da Nota Fiscal (Obrigatório) / Invoice Series (Required)                   | `String`        |
+| `nota[].idCliente`| Código do Cliente (Obrigatório) / Client ID (Required)                           | `Integer`       |
 
-**CONTEUDO A SER ENVIADO / PAYLOAD**
-
-* ambiente: Nome do ambiente do qual o cliente esta utilizando (Obrigatório) / Name of ambient that yout client is used (Required)
-* nota: 
->*  idEmp: Código da Empresa do qual a nota pertence (Obrigatório) - Integer / Company ID that this invoice will be able (Required) - Integer
->*  nrNota: Numero da Nota fiscal (Obrigatório) - String / Invoice Number (Required) - String
->*  serie: Serie da Nota fiscal (Obrigatório) - String / Invoice Serie (Required) - String
->*  idCliente: Código do Cliente (Obrigatório) - Integer/ Client ID (Required) - String
-
-**PAYLOAD**
-
-`
-
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+```json
 {
     "ambiente": "AMBIENTE",
-    "nota":[
+    "nota": [
         {
             "idEmp": 1,
-            "nrNota":"00072",
-            "serie":"002",
-            "idCliente": 2 
+            "nrNota": "00072",
+            "serie": "002",
+            "idCliente": 2
         }
     ]
 }
-`
+```
+
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
+```bash
+curl --location --request DELETE '[https://api2.monitor360.com.br/awmaterial/v2/nfs](https://api2.monitor360.com.br/awmaterial/v2/nfs)' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Basic XXXXXX' \
+--data-raw '{
+    "ambiente": "AMBIENTE",
+    "nota": [
+        {
+            "idEmp": 1,
+            "nrNota": "00072",
+            "serie": "002",
+            "idCliente": 2
+        }
+    ]
+}'
+```
 
 **RETORNO DA API / RESPONSE**
-
-`
-
+```json
 {
-    "data": "2021-11-05 20:08:56",
+    "data": "2025-09-24 23:55:01",
     "statusCode": 200,
-    "msg": "Gravado com Sucesso"
+    "msg": "Cancelado com Sucesso"
 }
-
-`
-
-* data: Data do retorno / Return date
-* statusCode: semelhante ao HTTP Status Code, possiveis retorno / Like http status code, possible return:
-> * 200: Sucesso / Sucess
-> * 400: Erro no conteudo enviado / Bad Request
-> * 500: Serviço indisponível / Unvailable
-* msg: Descrição ou apoio quando erro 400 / Description or help when status code 400
+```
+* `data`: Data do retorno / Return date
+* `statusCode`: Semelhante ao HTTP Status Code / Like HTTP status code.
+    > * `200`: Sucesso / Success
+    > * `400`: Erro no conteúdo enviado / Bad Request
+    > * `500`: Serviço indisponível / Unavailable
+* `msg`: Descrição do resultado / Result description.
