@@ -222,7 +222,7 @@ The `msg` field will contain a list with the details of each order found.
 **EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
 ```json
 {
-    "ambiente": "wms_century",
+    "ambiente": "ambiente",
     "pedido": [
         {
             "idEmp": 1,
