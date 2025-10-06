@@ -32,6 +32,7 @@ A requisição deve conter um objeto JSON com os seguintes parâmetros.
         "pag": 1
     }
 }
+```
 
 ### Parâmetros do Objeto `posicao`
 
@@ -60,6 +61,7 @@ curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/pos
         "somenteAtivas": true
     }
 }'
+```
 
 ### Exemplo 2: Buscar posições ativas e vazias em um intervalo específico
 Este exemplo busca as primeiras 500 posições ativas e sem estoque, dentro de um range de endereços.
@@ -80,6 +82,7 @@ curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/pos
         "pag": 1
     }
 }'
+```
 
 ### Exemplo 3: Paginação de resultados
 Para buscar a segunda página de resultados do exemplo anterior.
@@ -100,3 +103,4 @@ curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/pos
         "pag": 2
     }
 }'
+```
