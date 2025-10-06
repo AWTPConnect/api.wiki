@@ -28,7 +28,9 @@ A requisição deve conter um objeto `movimentacao` com os parâmetros da opera�
         "observacao": "Entrada de material do fornecedor X.",
         "centroCusto": "CC-PROD"
     }
-}````
+}
+```
+
 
 3. Exemplos de Uso (cURL)
 Exemplo 1: Registrar uma ENTRADA de produto
@@ -93,7 +95,8 @@ JSON
         "seq": 1,
         "msg": "Parâmetro obrigatório ausente ou vazio: 'quantidade'."
     }
-]```
+]
+```
 
 
 Erro - Item não Encontrado (404 Not Found)
@@ -132,7 +135,8 @@ JSON
         "seq": 1,
         "msg": "Posição não cadastrada: Z99-99-Z"
     }
-]```
+]
+```
 
 // Posição bloqueada ou em quarentena
 ```json
@@ -142,4 +146,5 @@ JSON
         "seq": 1,
         "msg": "Posição bloqueada: D01-01-A"
     }
-]```
+]
+```
