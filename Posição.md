@@ -20,7 +20,7 @@ Este endpoint é utilizado para consultar as posições (endereços) de armazena
 
 A requisição deve conter um objeto JSON com os seguintes parâmetros.
 
-```json
+```bash
 {
     "ambiente": "xxxxxxx",
     "posicao": {
