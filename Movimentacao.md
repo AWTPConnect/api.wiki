@@ -31,8 +31,22 @@ A requisição deve conter um objeto `movimentacao` com os parâmetros da opera�
 }
 ```
 
+### Parâmetros do Objeto `movimentacao`
 
-3. Exemplos de Uso (cURL)
+| Parâmetro | Tipo | Obrigatório? | Descrição |
+| :--- | :--- | :--- | :--- |
+| `tipoOperacao` | Inteiro | **Sim** | Define o tipo de movimento. **1** para Entrada, **2** para Saída. |
+| `item` | String | **Sim** | Código de barras (`barcode`) ou código interno (`idItem`) do produto. |
+| `posicao` | String | **Sim** | O endereço de armazenamento onde ocorrerá o movimento. |
+| `quantidade` | Numérico | **Sim** | A quantidade de itens a ser movimentada. |
+| `deposito` | String | **Sim** | Código do depósito/armazém. |
+| `lote` | String | Não | O lote do produto (também conhecido como `pci`). |
+| `volume` | String | Não | O número de série ou identificador de volume único do produto. |
+| `observacao` | String | Não | Um texto livre com observações sobre o movimento. |
+| `centroCusto`| String | Não | O centro de custo associado à movimentação. |
+
+
+## 3. Exemplos de Uso (cURL)
 Exemplo 1: Registrar uma ENTRADA de produto
 Bash
 
@@ -71,7 +85,7 @@ curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/mo
 }'
 
 
-4. Respostas (Responses)
+## 4. Respostas (Responses)
 Sucesso (201 Created)
 O movimento foi registrado com sucesso.
 
