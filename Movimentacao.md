@@ -16,7 +16,7 @@ A requisição deve conter um objeto `movimentacao` com os parâmetros da opera�
 
 ```json
 {
-    "ambiente": "wms_yonic",
+    "ambiente": "xxxxxx",
     "movimentacao": {
         "tipoOperacao": 1,
         "item": "CODIGO_DO_PRODUTO",
