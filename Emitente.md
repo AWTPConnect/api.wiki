@@ -93,3 +93,13 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/emitente](
 }
 ```
 
+### Consultar Emitente / Query Emitter
+
+**Objetivo / Goals**: Consultar os dados de um ou mais emitentes com base no idEmp e docFiscal (prioritário) ou idEmp e idEmitente. / Query the data for one or more emitters based on idEmp and docFiscal (priority) or idEmp and idEmitente.
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/emitente`
+
+**Método / Method**: `GET`
+
+**Conteúdo a ser enviado / Payload**
+
+**Conteúdo a ser enviado / Payload**: Nota: Embora o método seja GET, esta API espera os filtros no body da requisição, assim como no POST. Note: Although the method is GET, this API expects the filters in the request body, just like the POST.
