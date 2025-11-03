@@ -103,3 +103,38 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/emitente](
 **Conteúdo a ser enviado / Payload**
 
 **Conteúdo a ser enviado / Payload**: Nota: Embora o método seja GET, esta API espera os filtros no body da requisição, assim como no POST. Note: Although the method is GET, this API expects the filters in the request body, just like the POST.
+
+| Campo / Field | Descrição / Description | Tipo / Type |
+| :--- | :--- | :--- |
+| `ambiente` | Nome do ambiente (Obrigatório) / Environment name (Required) | `String` |
+| `emitentes` | Lista de filtros de emitentes (Obrigatório) / List of emitter filters (Required) | `Array<Object>` |
+| `emitentes[].idEmp` | ID da Empresa (Obrigatório) / Company ID (Required) | `Integer` |
+| `emitentes[].docFiscal` | Documento (CPF/CNPJ) do emitente (Opcional, prioritário se informado) / Emitter's Document (CPF/CNPJ) (Optional, has priority if sent) | `String` |
+| `emitentes[].idEmitente` | Código único do emitente (Opcional, usado se `docFiscal` não for informado) / Unique emitter code (Optional, used if `docFiscal` is not sent) | `Integer` ou `String` |
+
+
+**Retorno da API (Sucesso GET)**: 
+
+| Campo / Field | Descrição / Description | Tipo / Type |
+| :--- | :--- | :--- |
+| `data` | Data e hora do retorno / Return date and time | `String` |
+| `statusCode` | Código de status da requisição (200) / Request status code (200) | `Integer` |
+| `msg` | Array contendo os resultados da busca / Array containing the search results | `Array<Object>` |
+| `msg[].idEmp` | ID da Empresa / Company ID | `Integer` |
+| `msg[].idEmitente` | ID do Emitente / Emitter ID | `Integer` |
+| `msg[].docFiscal` | Documento (CPF/CNPJ) / Document | `String` |
+| `msg[].tpEmitente` | Tipo de Emitente (1=Física, 2=Jurídica) / Emitter Type | `Integer` |
+| `msg[].razaoSoc` | Razão Social / Legal Name | `String` |
+| `msg[].nomeFant` | Nome Fantasia / Trade Name | `String` |
+| `msg[].pais` | País / Country | `String` |
+| `msg[].cepPrin` | CEP / Zip Code | `String` |
+| `msg[].tipLog` | Tipo do Logradouro / Address Type | `String` |
+| `msg[].logradouro` | Endereço / Address | `String` |
+| `msg[].nrEnd` | Número / Number | `String` |
+| `msg[].bairro` | Bairro / Neighborhood | `String` |
+| `msg[].cidade` | Cidade / City | `String` |
+| `msg[].uf` | Estado / State | `String` |
+| `msg[].obs` | Observações / Observations | `String` |
+| `msg[].situacao` | Situação (1=Ativo) / Status (1=Active) | `Integer` |
+| `msg[].eMail` | E-mail | `String` |
+| `msg[].inscEstadual` | Inscrição Estadual / State Registration | `String` |
