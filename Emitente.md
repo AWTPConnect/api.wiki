@@ -54,7 +54,7 @@ Este endpoint é utilizado para a criação, atualização e consulta de emitent
 }
 ```
 
-**EXEMPLO DE CHAMADA / CALL EXAMPLE
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
 
 ```Bash
 
@@ -83,7 +83,7 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/emitente](
 }'
 ```
 
-**EXEMPLO DE RETORNO (SUCESSO) / SUCCESS RESPONSE EXAMPLE
+**EXEMPLO DE RETORNO (SUCESSO) / SUCCESS RESPONSE EXAMPLE**
 
 ```json
 {
