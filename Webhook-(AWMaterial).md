@@ -21,7 +21,7 @@ Siga estes passos para configurar o envio de dados para o nosso WMS via Webhook:
 1.  **Solicite a Liberação**: Entre em contato com a equipe da AWTP para solicitar a liberação do ambiente de Webhook.
 2.  **Receba a URL**: A equipe da AWTP fornecerá uma URL única para você. A estrutura da URL será a seguinte:
 
-    > `https://api2.monitor360.com.br/awmaterial/v2/webhook/{parte1}/{parte2}/{parte3}`
+    > `https://app.awmaterial.com.br/api/v2/webhook/{parte1}/{parte2}/{parte3}`
     >
     > * **{parte1}**: `ambiente` - O mesmo nome de ambiente que você utiliza para acessar o Admin e o Coletor.
     > * **{parte2}**: `Cód. Empresa` - O código da sua empresa que realizará os envios.
@@ -35,7 +35,7 @@ Siga estes passos para configurar o envio de dados para o nosso WMS via Webhook:
     >
     > **Exemplo de URL final**:
     > ```text
-    > [https://api2.monitor360.com.br/awmaterial/v2/webhook/awtp/1/produtos](https://api2.monitor360.com.br/awmaterial/v2/webhook/awtp/1/produtos)
+    > [https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos](https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos)
     > ```
 
 3.  **Configure e Alinhe**: Após a confirmação da nossa equipe, configure seu sistema para enviar requisições `POST` para a URL fornecida.
@@ -47,7 +47,7 @@ O envio é feito através de uma requisição `POST` com o `Content-Type` como `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE** (`produtos`)
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/webhook/awtp/1/produtos](https://api2.monitor360.com.br/awmaterial/v2/webhook/awtp/1/produtos)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos](https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --data-raw '{
@@ -103,13 +103,13 @@ Após o envio, a AWTP retornará uma resposta imediata confirmando o recebimento
 Para clientes que utilizam o ERP OMIE, estas são as URLs e configurações recomendadas para os Webhooks:
 
 * **Pedido de Venda:**
-    * **URL**: `https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/pedido`
+    * **URL**: `https://app.awmaterial.com.br/api/v2/webhook/<ambiente>/<Cód. Empresa>/pedido`
     * **Habilitar as funções**: Incluir, Alterar e Alterar Etapa.
 
 * **Produto:**
-    * **URL**: `https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/produtos`
+    * **URL**: `https://app.awmaterial.com.br/api/v2/webhook/<ambiente>/<Cód. Empresa>/produtos`
     * **Habilitar as funções**: Incluir e Alterar.
 
 * **Pedido de Compra:**
-    * **URL**: `https://api2.monitor360.com.br/awmaterial/v2/webhook/<ambiente>/<Cód. Empresa>/pedComp`
+    * **URL**: `https://app.awmaterial.com.br/api/v2/webhook/<ambiente>/<Cód. Empresa>/pedComp`
     * **Habilitar as funções**: Incluir, Alterar e Alterar Etapa.
