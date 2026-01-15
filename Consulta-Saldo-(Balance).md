@@ -2,7 +2,7 @@
 
 **Objetivo / Goals**: Consultar o saldo de estoque disponível com base em filtros. / Query the available stock balance based on filters.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/saldo`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/saldo`
 
 **Método / Method**: `GET`
 
@@ -38,7 +38,7 @@
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/saldo](https://api2.monitor360.com.br/awmaterial/v2/saldo)' \
+curl --location --request GET '[https://app.awmaterial.com.br/api/v2/saldo](https://app.awmaterial.com.br/api/v2/saldo)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
