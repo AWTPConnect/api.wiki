@@ -8,7 +8,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saí
 
 **Objetivo / Goals**: Incluir uma nota fiscal de Saída para associar a uma expedição. / Send an outbound invoice to be associated with a shipment.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfs`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfs`
 
 **Método / Method**: `POST`
 
@@ -90,7 +90,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saí
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/nfs](https://api2.monitor360.com.br/awmaterial/v2/nfs)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfs](https://app.awmaterial.com.br/api/v2/nfs)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -150,7 +150,7 @@ curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/nf
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request DELETE '[https://api2.monitor360.com.br/awmaterial/v2/nfs](https://api2.monitor360.com.br/awmaterial/v2/nfs)' \
+curl --location --request DELETE '[https://app.awmaterial.com.br/api/v2/nfs](https://app.awmaterial.com.br/api/v2/nfs)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
