@@ -8,7 +8,7 @@ Este endpoint é responsável pelo cadastro e atualização de produtos no siste
 
 **Objetivo / Goals**: Cria ou altera os dados de um ou mais produtos com base no `idItem`. / Creates or updates the data for one or more products based on the `idItem`.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/produtos`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/produto`
 
 **Método / Method**: `POST`
 
@@ -56,7 +56,7 @@ Este endpoint é responsável pelo cadastro e atualização de produtos no siste
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/produtos](https://api2.monitor360.com.br/awmaterial/v2/produtos)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/produto](https://app.awmaterial.com.br/api/v2/produto)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
