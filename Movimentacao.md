@@ -4,7 +4,7 @@ Este endpoint é utilizado para registrar novas movimentações de estoque, como
 
 ## 1. Detalhes do Endpoint
 
--   **URL:** `https://api2.monitor360.com.br/awmaterial/v2/movimentacao`
+-   **URL:** `https://app.awmaterial.com.br/api/v2/movimentacao`
 -   **Método:** `POST`
 -   **Autenticação:** `Basic Authentication` é necessária.
 
@@ -50,7 +50,7 @@ A requisição deve conter um objeto `movimentacao` com os parâmetros da opera�
 Exemplo 1: Registrar uma ENTRADA de produto
 Bash
 
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/movimentacao](https://api2.monitor360.com.br/awmaterial/v2/movimentacao)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/movimentacao](https://app.awmaterial.com.br/api/v2/movimentacao)' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic xxxxxx' \
 --data '{
@@ -69,7 +69,7 @@ curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/mo
 Exemplo 2: Registrar uma SAÍDA de produto
 Bash
 
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/movimentacao](https://api2.monitor360.com.br/awmaterial/v2/movimentacao)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/movimentacao](https://app.awmaterial.com.br/api/v2/movimentacao)' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic YWRtaW46dGVzdGVu' \
 --data '{
