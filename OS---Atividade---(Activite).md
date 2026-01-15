@@ -8,7 +8,7 @@ Este endpoint é utilizado para a criação manual de Ordens de Serviço (OS) pa
 
 **Objetivo / Goals**: Enviar uma ou mais atividades para serem criadas como Ordens de Serviço no WMS. / Send one or more activities to be created as Service Orders in the WMS.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/os`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/os`
 
 **Método / Method**: `POST`
 
@@ -78,7 +78,7 @@ Este endpoint é utilizado para a criação manual de Ordens de Serviço (OS) pa
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/os](https://api2.monitor360.com.br/awmaterial/v2/os)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/os](https://app.awmaterial.com.br/api/v2/os)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
