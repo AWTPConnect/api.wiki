@@ -8,7 +8,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Entr
 
 **Objetivo / Goals**: Incluir uma nota fiscal de Entrada para iniciar o processo de recebimento. / Send an inbound invoice to start the receiving process.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfe`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfe`
 
 **Método / Method**: `POST`
 
@@ -92,7 +92,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Entr
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/nfe](https://api2.monitor360.com.br/awmaterial/v2/nfe)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfe](https://app.awmaterial.com.br/api/v2/nfe)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -247,7 +247,7 @@ The `msg` field will contain a list of received items for the queried invoice.
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request DELETE '[https://api2.monitor360.com.br/awmaterial/v2/nfe](https://api2.monitor360.com.br/awmaterial/v2/nfe)' \
+curl --location --request DELETE '[https://app.awmaterial.com.br/api/v2/nfe](https://app.awmaterial.com.br/api/v2/nfe)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
