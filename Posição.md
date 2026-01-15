@@ -4,7 +4,7 @@ Este endpoint é utilizado para consultar as posições (endereços) de armazena
 
 ## 1. Detalhes do Endpoint
 
--   **URL:** `https://api2.monitor360.com.br/awmaterial/v2/posicao`
+-   **URL:** `https://app.awmaterial.com.br/api/v2/posicao`
 -   **Método:** `GET`
 -   **Autenticação:** `Basic Authentication` é necessária. O token deve ser enviado no cabeçalho `Authorization`.
 
@@ -52,7 +52,7 @@ A requisição deve conter um objeto JSON com os seguintes parâmetros.
 A busca mais simples, retornando a primeira página com 300 posições ativas, com ou sem estoque.
 
 ```bash
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/posicao](https://api2.monitor360.com.br/awmaterial/v2/posicao)' \
+curl --location --request GET '[https://app.awmaterial.com.br/api/v2/posicao](https://app.awmaterial.com.br/api/v2/posicao)' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic xxxxxxx' \
 --data '{
@@ -68,7 +68,7 @@ Este exemplo busca as primeiras 500 posições ativas e sem estoque, dentro de u
 
 
 ```bash
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/posicao](https://api2.monitor360.com.br/awmaterial/v2/posicao)' \
+curl --location --request GET '[https://app.awmaterial.com.br/api/v2/posicao](https://app.awmaterial.com.br/api/v2/posicao)' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic xxxxxx' \
 --data '{
@@ -89,7 +89,7 @@ Para buscar a segunda página de resultados do exemplo anterior.
 
 ```bash
 
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/posicao](https://api2.monitor360.com.br/awmaterial/v2/posicao)' \
+curl --location --request GET '[https://app.awmaterial.com.br/api/v2/posicao](https://app.awmaterial.com.br/api/v2/posicao)' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic xxxxxxxx' \
 --data '{
