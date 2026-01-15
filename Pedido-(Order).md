@@ -9,7 +9,7 @@ This endpoint has to target operation control to the ORDER.
 
 **Objetivo / Goals**: Incluir um Pedido de Venda. / Send a sales order.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/pedido`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/pedido`
 
 **Método / Method**: `POST`
 
@@ -97,7 +97,7 @@ This endpoint has to target operation control to the ORDER.
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/pedido](https://api2.monitor360.com.br/awmaterial/v2/pedido)' \
+curl --location --request POST '[https://app.awmaterial.com.br/api/v2/pedido](https://app.awmaterial.com.br/api/v2/pedido)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -160,7 +160,7 @@ curl --location --request POST '[https://api2.monitor360.com.br/awmaterial/v2/pe
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/pedido](https://api2.monitor360.com.br/awmaterial/v2/pedido)' \
+curl --location --request GET '[https://app.awmaterial.com.br/api/v2/pedido](https://app.awmaterial.com.br/api/v2/pedido)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -204,7 +204,7 @@ The `msg` field will contain a list with the details of each order found.
 
 **Objetivo / Goals**: Gerar as Ordens de Serviço (tarefas de separação) para um ou mais Pedidos de Venda. / Generate the Service Orders (picking tasks) for one or more Sales Orders.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/separaPedido`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/separaPedido`
 
 **Método / Method**: `POST`
 
@@ -242,7 +242,7 @@ The `msg` field will contain a list with the details of each order found.
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location '[https://api2.monitor360.com.br/awmaterial/v2/separaPedido](https://api2.monitor360.com.br/awmaterial/v2/separaPedido)' \
+curl --location '[https://app.awmaterial.com.br/api/v2/separaPedido](https://app.awmaterial.com.br/api/v2/separaPedido)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
