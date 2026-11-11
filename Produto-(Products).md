@@ -56,7 +56,7 @@ Este endpoint é responsável pelo cadastro e atualização de produtos no siste
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/produto](https://app.awmaterial.com.br/api/v2/produto)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/produto' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \

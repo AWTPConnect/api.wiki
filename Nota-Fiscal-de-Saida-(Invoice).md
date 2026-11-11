@@ -2,6 +2,12 @@
 
 Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saída, que formalizam a expedição de produtos.
 
+| Método | O que faz / What it does |
+| --- | --- |
+| `POST /nfs` | Inclui a NF de saída (e o XML, opcional) / Sends the invoice (and XML) |
+| `GET /nfs` | [Consulta a NF e o XML](#consulta-de-nota-fiscal-de-saída--query-outbound-invoice) por pedido, nº ERP/e-commerce, número ou chave (novo) |
+| `DELETE /nfs` | Cancela a NF / Cancels the invoice |
+
 ---
 
 ### Envio de uma Nota Fiscal de Saída / Send Outbound Invoice
@@ -33,6 +39,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saí
 | `nota[].vlTotalNf`               | Valor total da Nota (Obrigatório) / Total value Invoice (Required)                        | `Decimal`         |
 | `nota[].vlIpi`                   | Valor Total de IPI (Obrigatório) / Total IPI Value (Required)                             | `Decimal`         |
 | `nota[].vlIcms`                  | Valor Total de ICMS (Obrigatório) / Total ICMS Value (Required)                           | `Decimal`         |
+| `nota[].xmlNfe`                  | XML autorizado da NF-e (texto ou base64). Opcional; gravado no WMS e devolvido no [GET](#consulta-de-nota-fiscal-de-saída--query-outbound-invoice) / Authorized NF-e XML (raw or base64). Optional | `String` |
 | **Itens da Nota / Invoice Items** | | |
 | `nota[].itemNota`                | Lista de itens da nota (Obrigatório) / List of invoice items (Required)                   | `Array<Object>`   |
 | `nota[].itemNota[].seq`          | Sequência do Item na Nota (Obrigatório) / Item sequence in Invoice (Required)             | `Integer`         |
@@ -90,7 +97,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Saí
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfs](https://app.awmaterial.com.br/api/v2/nfs)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/nfs' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -118,7 +125,7 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfs](https
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Saída que já foi enviada. / Cancel an outbound invoice that has already been sent.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfs`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfs`
 
 **Método / Method**: `DELETE`
 
@@ -150,7 +157,7 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfs](https
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request DELETE '[https://app.awmaterial.com.br/api/v2/nfs](https://app.awmaterial.com.br/api/v2/nfs)' \
+curl --location --request DELETE 'https://app.awmaterial.com.br/api/v2/nfs' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -181,3 +188,130 @@ curl --location --request DELETE '[https://app.awmaterial.com.br/api/v2/nfs](htt
     > * `400`: Erro no conteúdo enviado / Bad Request
     > * `500`: Serviço indisponível / Unavailable
 * `msg`: Descrição do resultado / Result description.
+> **Ligação com o pedido / Link to the order.** Informe em `nota[].nrPedido` o número do pedido no WMS (`nrPedido` do POST /pedido) ou o número do ERP (até 15 caracteres). É por ele que o `GET /pedido` (consulta) e o `GET /nfs` acham a nota a partir do pedido. Mande `xmlNfe` para que o XML fique disponível na consulta.
+
+---
+
+### Consulta de Nota Fiscal de Saída / Query Outbound Invoice
+
+**Objetivo / Goals**: Trazer a NF de saída gravada no WMS (cabeçalho e itens) e o XML autorizado. / Return the outbound invoice stored in the WMS (header and items) and the authorized XML.
+
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfs` (homologação: `https://apphom.awmaterial.com.br/api/v2/nfs`)
+
+**Método / Method**: `GET` (corpo JSON / JSON body) — novo em 2026-11.
+
+**Conteúdo a ser enviado / Payload**
+
+| Campo / Field | Descrição / Description | Tipo / Type |
+| --- | --- | --- |
+| `ambiente` | Nome do ambiente (Obrigatório) / Environment name | `String` |
+| `consulta` | Lista de buscas (Obrigatório) / List of searches | `Array<Object>` |
+| `consulta[].idEmp` | Código da Empresa (Obrigatório) / Company ID | `Integer` |
+| `consulta[].idPedido` | Nº do pedido no WMS / WMS order number | `String` |
+| `consulta[].nrPedidoErp` | Nº do pedido no ERP / ERP order number | `String` |
+| `consulta[].nrPedidoEcom` | Nº do pedido no e-commerce/portal / E-commerce order number | `String` |
+| `consulta[].nrNota` + `serie` | Número e série da NF (`serie` opcional) / Invoice number and series | `String` |
+| `consulta[].chaveNfe` | Chave de 44 dígitos / 44-digit key | `String` |
+| `incluirXml` | Padrão `true` / Default `true` | `Boolean` |
+| `formatoXml` | `base64` (padrão) ou `texto` / `base64` (default) or `texto` (raw) | `String` |
+| `incluirItens` | Padrão `true` / Default `true` | `Boolean` |
+
+Em cada busca informe `idEmp` e **uma** forma de achar a nota: pelo pedido (`idPedido`, `nrPedidoErp` ou `nrPedidoEcom`), pelo número (`nrNota` + `serie`) ou pela `chaveNfe`.
+
+**EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
+```json
+{
+    "ambiente": "<ambiente>",
+    "consulta": [
+        { "idEmp": 1, "nrPedidoEcom": "PTL-000123" },
+        { "idEmp": 1, "nrNota": "000456", "serie": "1" }
+    ],
+    "incluirXml": true,
+    "formatoXml": "base64"
+}
+```
+
+**EXEMPLO DE CHAMADA / CALL EXAMPLE**
+```bash
+curl --location --request GET 'https://apphom.awmaterial.com.br/api/v2/nfs' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Basic XXXXXX' \
+--data-raw '{"ambiente":"<ambiente>","consulta":[{"idEmp":1,"idPedido":"PTL-000123"}]}'
+```
+
+**RETORNO DA API / RESPONSE**
+
+| Campo / Field | Descrição / Description |
+| --- | --- |
+| `msg[].busca`, `msg[].encontrado`, `msg[].msg` | O que foi buscado e se achou / what was searched and whether found |
+| `msg[].notas[]` | NFs encontradas / invoices found |
+| `.nrNota`, `.serie`, `.idCliente`, `.chaveNfe`, `.naturOperacao`, `.protocolo` | Identificação / identification |
+| `.dataEmissao`, `.dataAutorizacao`, `.horaAutorizacao`, `.cancelada`, `.dataCancelamento`, `.dataIntegracao` | Datas / dates |
+| `.valorTotal`, `.valorIpi`, `.valorIcms`, `.pesoBruto`, `.pesoLiquido`, `.qtdVolumes`, `.especieVolumes` | Valores e volumes / values and packages |
+| `.idTransportadora`, `.ufDestino`, `.municipioDestino`, `.cepDestino`, `.romaneio` | Transporte / transport |
+| `.nrPedido`, `.nrPedidoEcom`, `.pedidosWms` | Pedido informado na NF e pedidos do WMS que levaram a ela / order on the invoice and WMS orders that matched |
+| `.itens[]` | `seq`, `codItem`, `unMedida`, `quantidade`, `vlUnit`, `vlTotal`, `vlIpi`, `vlIcms`, `naturOperacao`, `centroCusto`, `cancelado` |
+| `.xml` | `disponivel`, `chaveNfe`, `origem` (`integracao` = veio pelo POST, `manual` = anexado na tela), `dataIntegracao`, `formato`, `conteudo` |
+
+**EXEMPLO DE RETORNO / RESPONSE EXAMPLE**
+```json
+{
+    "data": "2026-11-11 17:10:00",
+    "statusCode": 200,
+    "msg": [
+        {
+            "seq": 0,
+            "busca": { "idEmp": 1, "idPedido": "", "nrPedidoErp": "", "nrPedidoEcom": "PTL-000123", "nrNota": "", "serie": "", "chaveNfe": "" },
+            "encontrado": true,
+            "msg": "",
+            "notas": [
+                {
+                    "idEmp": 1,
+                    "nrNota": "000456",
+                    "serie": "1",
+                    "idCliente": 1050,
+                    "chaveNfe": "35261112345678000190550010000004561000004561",
+                    "naturOperacao": "5102",
+                    "dataEmissao": "2026-11-11",
+                    "dataAutorizacao": "2026-11-11",
+                    "horaAutorizacao": "16:45:10",
+                    "protocolo": "135260000000000",
+                    "cancelada": false,
+                    "dataCancelamento": null,
+                    "valorTotal": 1520.4,
+                    "valorIpi": 0,
+                    "valorIcms": 182.45,
+                    "pesoBruto": 12.3,
+                    "pesoLiquido": 11.8,
+                    "qtdVolumes": 1,
+                    "especieVolumes": "CAIXA",
+                    "idTransportadora": 12,
+                    "ufDestino": "SP",
+                    "municipioDestino": "SAO PAULO",
+                    "cepDestino": "01000-000",
+                    "nrPedido": "PTL-000123",
+                    "nrPedidoEcom": null,
+                    "romaneio": null,
+                    "dataIntegracao": "2026-11-11 16:50:02",
+                    "pedidosWms": ["PTL-000123"],
+                    "itens": [
+                        { "seq": 1, "codItem": "PRD00001", "unMedida": "UN", "quantidade": 4, "vlUnit": 130.1, "vlTotal": 520.4, "vlIpi": 0, "vlIcms": 62.45, "naturOperacao": "5102", "centroCusto": null, "cancelado": false }
+                    ],
+                    "xml": {
+                        "disponivel": true,
+                        "chaveNfe": "35261112345678000190550010000004561000004561",
+                        "origem": "integracao",
+                        "dataIntegracao": "2026-11-11 16:50:02",
+                        "formato": "base64",
+                        "conteudo": "PD94bWwgdmVyc2lvbj0iMS4wIi4uLg=="
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
+> * Sem XML gravado: `"xml": { "disponivel": false, "msg": "..." }`. / Without stored XML, `disponivel` is `false`.
+> * Nada encontrado volta `200` com `encontrado: false`; `400` só quando nenhuma busca é válida.

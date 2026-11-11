@@ -78,7 +78,7 @@ Este endpoint é utilizado para a criação manual de Ordens de Serviço (OS) pa
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/os](https://app.awmaterial.com.br/api/v2/os)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/os' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \

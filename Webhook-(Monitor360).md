@@ -40,7 +40,7 @@ O envio é feito através de uma requisição `POST` com o `Content-Type` como `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE** (para a entidade `pedido`)
 ```bash
-curl --location --request POST '[https://api.monitor360.com.br/webHook/0/pedido/vtex](https://api.monitor360.com.br/webHook/0/pedido/vtex)' \
+curl --location --request POST 'https://api.monitor360.com.br/webHook/0/pedido/vtex' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --data-raw '{

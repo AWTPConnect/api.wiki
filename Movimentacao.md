@@ -50,7 +50,7 @@ A requisição deve conter um objeto `movimentacao` com os parâmetros da opera�
 Exemplo 1: Registrar uma ENTRADA de produto
 Bash
 
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/movimentacao](https://app.awmaterial.com.br/api/v2/movimentacao)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/movimentacao' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic xxxxxx' \
 --data '{
@@ -69,11 +69,11 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/movimentac
 Exemplo 2: Registrar uma SAÍDA de produto
 Bash
 
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/movimentacao](https://app.awmaterial.com.br/api/v2/movimentacao)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/movimentacao' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic YWRtaW46dGVzdGVu' \
 --data '{
-    "ambiente": "wms_yonic",
+    "ambiente": "<ambiente>",
     "movimentacao": {
         "tipoOperacao": 2,
         "item": "PROD-XYZ-01",

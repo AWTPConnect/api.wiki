@@ -47,7 +47,7 @@ O envio é feito através de uma requisição `POST` com o `Content-Type` como `
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE** (`produtos`)
 ```bash
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos](https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/webhook/awtp/1/produtos' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --data-raw '{

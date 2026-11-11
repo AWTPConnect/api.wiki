@@ -34,7 +34,7 @@ Este endpoint é utilizado para a criação, atualização e consulta de emitent
 **EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
 ```json
 {
-    "ambiente": "wms_century",
+    "ambiente": "<ambiente>",
     "emitentes": [
         {
             "idEmp": 1,
@@ -58,12 +58,12 @@ Este endpoint é utilizado para a criação, atualização e consulta de emitent
 
 ```Bash
 
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/emitente](https://app.awmaterial.com.br/api/v2/emitente)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/emitente' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
 --data-raw '{
-    "ambiente": "wms_century",
+    "ambiente": "<ambiente>",
     "emitentes": [
         {
             "idEmp": 1,

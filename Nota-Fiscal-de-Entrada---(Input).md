@@ -92,7 +92,7 @@ Este endpoint gerencia todas as operações relacionadas a Notas Fiscais de Entr
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfe](https://app.awmaterial.com.br/api/v2/nfe)' \
+curl --location --request POST 'https://app.awmaterial.com.br/api/v2/nfe' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -120,7 +120,7 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfe](https
 
 **Objetivo / Goals**: Buscar os dados de uma nota fiscal de Entrada já recebida. / Search for an inbound invoice that has already been received.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfe`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfe`
 
 **Método / Method**: `GET`
 
@@ -152,7 +152,7 @@ curl --location --request POST '[https://app.awmaterial.com.br/api/v2/nfe](https
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request GET '[https://api2.monitor360.com.br/awmaterial/v2/nfe](https://api2.monitor360.com.br/awmaterial/v2/nfe)' \
+curl --location --request GET 'https://app.awmaterial.com.br/api/v2/nfe' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
@@ -215,7 +215,7 @@ The `msg` field will contain a list of received items for the queried invoice.
 
 **Objetivo / Goals**: Cancelar uma nota fiscal de Entrada que já foi enviada. / Cancel an inbound invoice that has already been sent.
 
-**Endereço / Endpoint**: `https://api2.monitor360.com.br/awmaterial/v2/nfe`
+**Endereço / Endpoint**: `https://app.awmaterial.com.br/api/v2/nfe`
 
 **Método / Method**: `DELETE`
 
@@ -247,7 +247,7 @@ The `msg` field will contain a list of received items for the queried invoice.
 
 **EXEMPLO DE CHAMADA / CALL EXAMPLE**
 ```bash
-curl --location --request DELETE '[https://app.awmaterial.com.br/api/v2/nfe](https://app.awmaterial.com.br/api/v2/nfe)' \
+curl --location --request DELETE 'https://app.awmaterial.com.br/api/v2/nfe' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic XXXXXX' \
