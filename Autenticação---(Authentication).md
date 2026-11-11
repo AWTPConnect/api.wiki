@@ -15,3 +15,14 @@ Como declarar isto na integração / How to declare into integration:
 
 `
 --header 'Authorization: Basic YWRtaW46dGVzdGVu'`
+
+---
+
+### Usuário de integração / Integration user
+
+Recomendamos um usuário exclusivo para a integração. No cadastro de usuários do WMS (Usuários → Editar → **Integração (API)**, opção disponível para o administrador geral):
+
+* **Somente API** — o usuário não entra no coletor nem no painel; serve só para a API. / API-only user: cannot log in to the WMS screens.
+* **API em todas as empresas da base** — a API aceita qualquer `idEmp` da base sem vincular empresa por empresa. Sem essa opção, o usuário precisa estar vinculado (ativo) à empresa consultada no saldo; caso contrário a resposta é `cod 52 — Usuário da integração sem acesso à empresa`. / Accepts any company of the environment.
+
+A senha pode ser trocada pela tela normalmente: a API aceita a senha nova logo em seguida.
