@@ -11,7 +11,7 @@ Documentação das APIs dos produtos da **AWTP**. Escolha o produto:
 
 ### Começando / Getting started
 
-* **WMS:** [autenticação](WMS-Autenticação-(Authentication)) com Basic Auth + campo `ambiente` no corpo JSON. Para montar um portal de pedidos a partir do saldo, veja o [fluxo do portal de pedidos](WMS-Fluxo-Portal-de-Pedidos-(Order-Portal-Flow)).
+* **WMS:** [autenticação](WMS-Autenticação-(Authentication)) com Basic Auth + campo `ambiente` no corpo JSON. Para montar um portal de pedidos a partir do saldo, veja o [fluxo do portal de pedidos](WMS-Fluxo-Portal-de-Pedidos-(Order-Portal-Flow)). Para testar, baixe a [collection do Postman](WMS-Postman).
 * **Integrador 360:** a URL de webhook é fornecida pela equipe AWTP — veja [Webhook do Integrador 360](Integrador-360-Webhook).
 
 O menu à direita lista todas as páginas, separadas por produto.

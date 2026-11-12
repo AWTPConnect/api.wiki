@@ -1,0 +1,1764 @@
+{
+    "info": {
+        "_postman_id": "6f1d2b7a-1c3e-4d5f-9a8b-2026a11a12b1",
+        "name": "AWTP · WMS AWMaterial API v2",
+        "description": "Collection oficial da API v2 do WMS AWMaterial (AWTP).\n\n**Antes de usar:** importe também um dos ambientes (Homologação ou Produção) e preencha `ambiente`, `usuario`, `senha` e `idEmp`.\n\nTodas as chamadas usam Basic Auth (herdado da collection) e o campo `ambiente` no corpo JSON, inclusive os GET.\n\nDocumentação: https://github.com/AWTPConnect/api/wiki/WMS",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "basic",
+        "basic": [
+            {
+                "key": "username",
+                "value": "{{usuario}}",
+                "type": "string"
+            },
+            {
+                "key": "password",
+                "value": "{{senha}}",
+                "type": "string"
+            }
+        ]
+    },
+    "item": [
+        {
+            "name": "0. Fluxo: saldo → pedido → situação → NF",
+            "description": "Rode na ordem (ou com o Collection Runner). Cada passo grava variáveis para o seguinte:\n\n1. **Saldo** escolhe a primeira linha com `qtdDisponivel > 0` e grava `codItem`, `codDep`, `lote`, `serie`, `idCcusto`, `pallet`.\n2. **Pedido** gera um número novo (`nrPedidoPortal`) e inclui 1 unidade dessa linha.\n3. **Situação** consulta o pedido pelo número do portal.\n4. **NF** traz a nota fiscal e o XML (quando já faturado).\n\n**Atenção:** o passo 2 grava um pedido de verdade na base informada em `ambiente` (a URL de homologação usa os mesmos bancos). Use uma base/empresa de teste.",
+            "item": [
+                {
+                    "name": "1. Saldo disponível (escolhe a linha)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"idCcusto\": \"{{idCcusto}}\",\n        \"somenteDisponivel\": true,\n        \"incluirVencidos\": false,\n        \"pagina\": 1,\n        \"porPagina\": 50\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/saldo",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "saldo"
+                            ]
+                        },
+                        "description": "Saldo por SKU + depósito + lote + série + centro de custo. Deixe `idCcusto` vazio nas variáveis para ver todos."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));",
+                                    "const linhas = (pm.response.json().msg || {}).saldos || [];",
+                                    "const l = linhas.find(x => x.qtdDisponivel > 0 && !x.loteBloqueado);",
+                                    "pm.test('achou saldo disponível', () => pm.expect(l, 'nenhuma linha com qtdDisponivel > 0').to.exist);",
+                                    "if (l) {",
+                                    "  ['codItem','codDep','lote','serie','idCcusto'].forEach(k => pm.collectionVariables.set(k, l[k] || ''));",
+                                    "  const p = (l.pallets || []).find(x => x.qtdDisponivel > 0);",
+                                    "  pm.collectionVariables.set('pallet', p ? String(p.pallet) : '');",
+                                    "  console.log('Linha escolhida', l);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Saldo detalhado",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"idCcusto\": \"{{idCcusto}}\",\n        \"somenteDisponivel\": true,\n        \"incluirVencidos\": false,\n        \"pagina\": 1,\n        \"porPagina\": 50\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/saldo",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "saldo"
+                                    ]
+                                },
+                                "description": "Saldo por SKU + depósito + lote + série + centro de custo. Deixe `idCcusto` vazio nas variáveis para ver todos."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:15:00\",\n    \"statusCode\": 200,\n    \"msg\": {\n        \"pagina\": 1,\n        \"porPagina\": 100,\n        \"totalRegistros\": 1,\n        \"totalPaginas\": 1,\n        \"saldos\": [\n            {\n                \"idEmp\": 1,\n                \"codItem\": \"PRD00001\",\n                \"descricao\": \"PRODUTO EXEMPLO 10MG\",\n                \"codDep\": \"ARM\",\n                \"lote\": \"L2401\",\n                \"serie\": \"\",\n                \"idCcusto\": \"PROJETO-A\",\n                \"descCcusto\": \"Projeto A\",\n                \"validade\": \"2027-01-31\",\n                \"fabricacao\": \"2025-02-01\",\n                \"diasValidade\": 80,\n                \"vencido\": false,\n                \"loteBloqueado\": false,\n                \"qtdEstoque\": 15,\n                \"qtdAlocada\": 2,\n                \"qtdPedidosAbertos\": 3,\n                \"qtdDisponivel\": 10,\n                \"primeiraEntrada\": \"2026-01-10\",\n                \"ultimaEntrada\": \"2026-02-01\",\n                \"pallets\": [\n                    {\n                        \"pallet\": 40196,\n                        \"posicao\": \"A01-01-A\",\n                        \"barcode\": \"7890000000017\",\n                        \"qtdEstoque\": 10,\n                        \"qtdAlocada\": 2,\n                        \"qtdDisponivel\": 8,\n                        \"ultimaEntrada\": \"2026-01-10\"\n                    },\n                    {\n                        \"pallet\": 40197,\n                        \"posicao\": \"A01-02-A\",\n                        \"barcode\": \"7890000000017\",\n                        \"qtdEstoque\": 5,\n                        \"qtdAlocada\": 0,\n                        \"qtdDisponivel\": 5,\n                        \"ultimaEntrada\": \"2026-02-01\"\n                    }\n                ]\n            }\n        ]\n    }\n}"
+                        },
+                        {
+                            "name": "Usuário sem acesso à empresa",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"idCcusto\": \"{{idCcusto}}\",\n        \"somenteDisponivel\": true,\n        \"incluirVencidos\": false,\n        \"pagina\": 1,\n        \"porPagina\": 50\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/saldo",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "saldo"
+                                    ]
+                                },
+                                "description": "Saldo por SKU + depósito + lote + série + centro de custo. Deixe `idCcusto` vazio nas variáveis para ver todos."
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:15:00\",\n    \"statusCode\": 400,\n    \"msg\": [\n        {\n            \"cod\": 52,\n            \"seq\": 0,\n            \"msg\": \"Usuário da integração sem acesso à empresa 3.\"\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "2. Incluir pedido com a linha escolhida",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"{{nrPedidoPortal}}\",\n            \"nrPedidoEcom\": \"{{nrPedidoPortal}}\",\n            \"idCli\": \"{{idCli}}\",\n            \"nomeCliente\": \"{{docCliente}}\",\n            \"daEntrega\": \"{{dataEntrega}}\",\n            \"codDepos\": \"{{codDep}}\",\n            \"obs\": \"Pedido de teste via Postman\",\n            \"validaEstoque\": true,\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"{{codItem}}\",\n                    \"lote\": \"{{lote}}\",\n                    \"serie\": \"{{serie}}\",\n                    \"idCcusto\": \"{{idCcusto}}\",\n                    \"codDep\": \"{{codDep}}\",\n                    \"pallet\": \"{{pallet}}\",\n                    \"qtd\": 1,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Pedido montado com a chave escolhida no passo 1. Com `idCcusto`/`serie`/`pallet` o WMS valida igual à tela de pedido (saldo da chave, lote vencido/bloqueado)."
+                    },
+                    "event": [
+                        {
+                            "listen": "prerequest",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.collectionVariables.set('nrPedidoPortal', 'PTL-' + Date.now());",
+                                    "// data de entrega = hoje + 2 dias (AAAA-MM-DD)",
+                                    "const d = new Date(Date.now() + 2*86400000).toISOString().slice(0,10);",
+                                    "pm.collectionVariables.set('dataEntrega', d);"
+                                ]
+                            }
+                        },
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));",
+                                    "pm.test('gravado', () => pm.expect(pm.response.json().msg).to.include('Gravado'));"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Gravado",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"{{nrPedidoPortal}}\",\n            \"nrPedidoEcom\": \"{{nrPedidoPortal}}\",\n            \"idCli\": \"{{idCli}}\",\n            \"nomeCliente\": \"{{docCliente}}\",\n            \"daEntrega\": \"{{dataEntrega}}\",\n            \"codDepos\": \"{{codDep}}\",\n            \"obs\": \"Pedido de teste via Postman\",\n            \"validaEstoque\": true,\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"{{codItem}}\",\n                    \"lote\": \"{{lote}}\",\n                    \"serie\": \"{{serie}}\",\n                    \"idCcusto\": \"{{idCcusto}}\",\n                    \"codDep\": \"{{codDep}}\",\n                    \"pallet\": \"{{pallet}}\",\n                    \"qtd\": 1,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Pedido montado com a chave escolhida no passo 1. Com `idCcusto`/`serie`/`pallet` o WMS valida igual à tela de pedido (saldo da chave, lote vencido/bloqueado)."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:20:00\",\n    \"statusCode\": 200,\n    \"msg\": \"Gravado com Sucesso\"\n}"
+                        },
+                        {
+                            "name": "Sem saldo",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"{{nrPedidoPortal}}\",\n            \"nrPedidoEcom\": \"{{nrPedidoPortal}}\",\n            \"idCli\": \"{{idCli}}\",\n            \"nomeCliente\": \"{{docCliente}}\",\n            \"daEntrega\": \"{{dataEntrega}}\",\n            \"codDepos\": \"{{codDep}}\",\n            \"obs\": \"Pedido de teste via Postman\",\n            \"validaEstoque\": true,\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"{{codItem}}\",\n                    \"lote\": \"{{lote}}\",\n                    \"serie\": \"{{serie}}\",\n                    \"idCcusto\": \"{{idCcusto}}\",\n                    \"codDep\": \"{{codDep}}\",\n                    \"pallet\": \"{{pallet}}\",\n                    \"qtd\": 1,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Pedido montado com a chave escolhida no passo 1. Com `idCcusto`/`serie`/`pallet` o WMS valida igual à tela de pedido (saldo da chave, lote vencido/bloqueado)."
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:20:00\",\n    \"statusCode\": 400,\n    \"msg\": \"Seq 1 Cod. PRD00001 Lote L2401 C.Custo PROJETO-A: saldo disponível 3 no depósito ARM insuficiente para atender 4\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "3. Situação do pedido",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoEcom\": \"{{nrPedidoPortal}}\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Situação: PENDENTE, SEPARACAO, CONFERENCIA, EXPEDICAO, FINALIZADO ou CANCELADO (+ `situacaoDetalhe` e `etapas`)."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));",
+                                    "const p = ((pm.response.json().msg || [])[0] || {}).pedidos || [];",
+                                    "pm.test('pedido encontrado', () => pm.expect(p.length).to.be.above(0));",
+                                    "if (p[0]) console.log('Situação:', p[0].situacao, '-', p[0].situacaoDesc);"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Em conferência",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoEcom\": \"{{nrPedidoPortal}}\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Situação: PENDENTE, SEPARACAO, CONFERENCIA, EXPEDICAO, FINALIZADO ou CANCELADO (+ `situacaoDetalhe` e `etapas`)."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 15:02:11\",\n    \"statusCode\": 200,\n    \"msg\": [\n        {\n            \"seq\": 0,\n            \"busca\": {\n                \"idEmp\": 1,\n                \"idPedido\": \"PTL-000123\",\n                \"nrPedidoErp\": \"\",\n                \"nrPedidoEcom\": \"\"\n            },\n            \"encontrado\": true,\n            \"msg\": \"\",\n            \"pedidos\": [\n                {\n                    \"idEmp\": 1,\n                    \"idPedido\": \"PTL-000123\",\n                    \"nrPedidoErp\": \"45871\",\n                    \"nrPedidoEcom\": \"PTL-000123\",\n                    \"idCli\": \"1050\",\n                    \"docCliente\": \"12345678000190\",\n                    \"canal\": null,\n                    \"codDep\": \"ARM\",\n                    \"dataPedido\": \"2026-11-12\",\n                    \"dataInclusao\": \"2026-11-12 10:20\",\n                    \"dataEntrega\": \"2026-11-14\",\n                    \"cancelado\": false,\n                    \"dataCancelamento\": null,\n                    \"situacao\": \"CONFERENCIA\",\n                    \"situacaoDetalhe\": \"EM_CONFERENCIA\",\n                    \"situacaoDesc\": \"Em conferência\",\n                    \"etapas\": {\n                        \"separacao\": {\n                            \"status\": \"CONCLUIDA\",\n                            \"qtdLiberada\": 14,\n                            \"qtdSeparada\": 14,\n                            \"osAbertas\": 0,\n                            \"osFinalizadas\": 2,\n                            \"itensSemSaldoLiberado\": 0,\n                            \"inicio\": \"2026-11-12 11:02:00\",\n                            \"fim\": \"2026-11-12 11:40:00\"\n                        },\n                        \"conferencia\": {\n                            \"status\": \"EM_ANDAMENTO\",\n                            \"qtdConferida\": 4,\n                            \"volumes\": 1,\n                            \"ultimaConferencia\": \"2026-11-12 14:58:10\"\n                        },\n                        \"expedicao\": {\n                            \"status\": \"PENDENTE\"\n                        }\n                    },\n                    \"totais\": {\n                        \"itens\": 2,\n                        \"qtdSolicitada\": 14,\n                        \"qtdSeparada\": 14,\n                        \"qtdConferida\": 4,\n                        \"volumes\": 1\n                    },\n                    \"notasFiscais\": [],\n                    \"itens\": [\n                        {\n                            \"seq\": 1,\n                            \"codItem\": \"PRD00001\",\n                            \"lote\": \"L2401\",\n                            \"serie\": \"\",\n                            \"idCcusto\": \"PROJETO-A\",\n                            \"codDep\": \"ARM\",\n                            \"qtdSolicitada\": 4,\n                            \"qtdSeparada\": 4,\n                            \"qtdConferida\": 4,\n                            \"cancelado\": false,\n                            \"incluidoManualmente\": false\n                        }\n                    ]\n                }\n            ]\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "4. NF de saída + XML do pedido",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"idPedido\": \"{{nrPedidoPortal}}\"\n        }\n    ],\n    \"incluirXml\": true,\n    \"formatoXml\": \"texto\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfs"
+                            ]
+                        },
+                        "description": "Só traz nota depois que o ERP faturou e enviou a NF (POST /nfs). Antes disso `encontrado: false`."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "NF com XML",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"idPedido\": \"{{nrPedidoPortal}}\"\n        }\n    ],\n    \"incluirXml\": true,\n    \"formatoXml\": \"texto\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/nfs",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "nfs"
+                                    ]
+                                },
+                                "description": "Só traz nota depois que o ERP faturou e enviou a NF (POST /nfs). Antes disso `encontrado: false`."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 17:10:00\",\n    \"statusCode\": 200,\n    \"msg\": [\n        {\n            \"seq\": 0,\n            \"busca\": {\n                \"idEmp\": 1,\n                \"idPedido\": \"PTL-000123\",\n                \"nrPedidoErp\": \"\",\n                \"nrPedidoEcom\": \"\",\n                \"nrNota\": \"\",\n                \"serie\": \"\",\n                \"chaveNfe\": \"\"\n            },\n            \"encontrado\": true,\n            \"msg\": \"\",\n            \"notas\": [\n                {\n                    \"idEmp\": 1,\n                    \"nrNota\": \"000456\",\n                    \"serie\": \"1\",\n                    \"idCliente\": 1050,\n                    \"chaveNfe\": \"35261112345678000190550010000004561000004561\",\n                    \"naturOperacao\": \"5102\",\n                    \"dataEmissao\": \"2026-11-12\",\n                    \"dataAutorizacao\": \"2026-11-12\",\n                    \"cancelada\": false,\n                    \"valorTotal\": 520.4,\n                    \"nrPedido\": \"PTL-000123\",\n                    \"pedidosWms\": [\n                        \"PTL-000123\"\n                    ],\n                    \"origemItens\": \"xml\",\n                    \"itens\": [\n                        {\n                            \"seq\": 1,\n                            \"codItem\": \"PRD00001\",\n                            \"descricao\": \"PRODUTO EXEMPLO 10MG\",\n                            \"ean\": \"7890000000017\",\n                            \"ncm\": \"30049099\",\n                            \"cfop\": \"5102\",\n                            \"unMedida\": \"UN\",\n                            \"quantidade\": 4,\n                            \"vlUnit\": 130.1,\n                            \"vlTotal\": 520.4,\n                            \"vlDesconto\": null,\n                            \"vlIpi\": null,\n                            \"vlIcms\": 62.45,\n                            \"naturOperacao\": \"5102\",\n                            \"pedidoCliente\": \"PTL-000123\",\n                            \"lotes\": [\n                                {\n                                    \"lote\": \"L2401\",\n                                    \"quantidade\": 4,\n                                    \"fabricacao\": \"2025-02-01\",\n                                    \"validade\": \"2027-01-31\"\n                                }\n                            ],\n                            \"infAdicional\": null,\n                            \"centroCusto\": null,\n                            \"cancelado\": false\n                        }\n                    ],\n                    \"xml\": {\n                        \"disponivel\": true,\n                        \"chaveNfe\": \"35261112345678000190550010000004561000004561\",\n                        \"origem\": \"integracao\",\n                        \"dataIntegracao\": \"2026-11-12 16:50:02\",\n                        \"formato\": \"texto\",\n                        \"conteudo\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><nfeProc xmlns=\\\"http://www.portalfiscal.inf.br/nfe\\\" versao=\\\"4.00\\\">...</nfeProc>\"\n                    }\n                }\n            ]\n        }\n    ]\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Saldo",
+            "item": [
+                {
+                    "name": "Saldo detalhado (lote, série, C.Custo, pallet, validade)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"codItem\": [\n            \"PRD00001\",\n            \"PRD00002\"\n        ],\n        \"idCcusto\": \"PROJETO-A\",\n        \"somenteDisponivel\": true,\n        \"incluirVencidos\": true,\n        \"incluirPallets\": true,\n        \"pagina\": 1,\n        \"porPagina\": 100\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/saldo",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "saldo"
+                            ]
+                        },
+                        "description": "Modo detalhado. Filtros aceitam texto ou lista: codItem, codDep, lote, serie, idCcusto, pallet."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Saldo detalhado",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"codItem\": [\n            \"PRD00001\",\n            \"PRD00002\"\n        ],\n        \"idCcusto\": \"PROJETO-A\",\n        \"somenteDisponivel\": true,\n        \"incluirVencidos\": true,\n        \"incluirPallets\": true,\n        \"pagina\": 1,\n        \"porPagina\": 100\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/saldo",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "saldo"
+                                    ]
+                                },
+                                "description": "Modo detalhado. Filtros aceitam texto ou lista: codItem, codDep, lote, serie, idCcusto, pallet."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:15:00\",\n    \"statusCode\": 200,\n    \"msg\": {\n        \"pagina\": 1,\n        \"porPagina\": 100,\n        \"totalRegistros\": 1,\n        \"totalPaginas\": 1,\n        \"saldos\": [\n            {\n                \"idEmp\": 1,\n                \"codItem\": \"PRD00001\",\n                \"descricao\": \"PRODUTO EXEMPLO 10MG\",\n                \"codDep\": \"ARM\",\n                \"lote\": \"L2401\",\n                \"serie\": \"\",\n                \"idCcusto\": \"PROJETO-A\",\n                \"descCcusto\": \"Projeto A\",\n                \"validade\": \"2027-01-31\",\n                \"fabricacao\": \"2025-02-01\",\n                \"diasValidade\": 80,\n                \"vencido\": false,\n                \"loteBloqueado\": false,\n                \"qtdEstoque\": 15,\n                \"qtdAlocada\": 2,\n                \"qtdPedidosAbertos\": 3,\n                \"qtdDisponivel\": 10,\n                \"primeiraEntrada\": \"2026-01-10\",\n                \"ultimaEntrada\": \"2026-02-01\",\n                \"pallets\": [\n                    {\n                        \"pallet\": 40196,\n                        \"posicao\": \"A01-01-A\",\n                        \"barcode\": \"7890000000017\",\n                        \"qtdEstoque\": 10,\n                        \"qtdAlocada\": 2,\n                        \"qtdDisponivel\": 8,\n                        \"ultimaEntrada\": \"2026-01-10\"\n                    },\n                    {\n                        \"pallet\": 40197,\n                        \"posicao\": \"A01-02-A\",\n                        \"barcode\": \"7890000000017\",\n                        \"qtdEstoque\": 5,\n                        \"qtdAlocada\": 0,\n                        \"qtdDisponivel\": 5,\n                        \"ultimaEntrada\": \"2026-02-01\"\n                    }\n                ]\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Saldo simples (por posição)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"saldo\": [\n        {\n            \"codItem_de\": \"\",\n            \"codItem_ate\": \"ZZZZZZZZ\",\n            \"data_de\": \"2026-01-01 00:00:00\",\n            \"data_ate\": \"2026-12-31 23:59:59\",\n            \"listaSomenteQtd\": true,\n            \"reg_pag\": 100,\n            \"pag\": 1\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/saldo",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "saldo"
+                            ]
+                        },
+                        "description": "Modo de sempre: uma linha por posição."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Pedido",
+            "item": [
+                {
+                    "name": "Incluir pedido (lote / série / C.Custo)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\",\n            \"nrPedidoEcom\": \"PTL-000123\",\n            \"nrPedidoErp\": \"45871\",\n            \"idCli\": \"1050\",\n            \"nomeCliente\": \"12.345.678/0001-90\",\n            \"daPedido\": \"2026-11-12\",\n            \"daEntrega\": \"2026-11-14\",\n            \"codDepos\": \"ARM\",\n            \"obs\": \"Entregar no recebimento\",\n            \"validaEstoque\": true,\n            \"cliente\": [\n                {\n                    \"codigo\": \"1050\",\n                    \"tipo\": \"J\",\n                    \"nome\": \"CLIENTE A LTDA\",\n                    \"doc\": \"12.345.678/0001-90\",\n                    \"ie\": \"ISENTO\",\n                    \"endereco\": \"Rua Exemplo\",\n                    \"nrEnd\": \"100\",\n                    \"bairro\": \"Centro\",\n                    \"cep\": \"01000-000\",\n                    \"cidade\": \"Sao Paulo\",\n                    \"estado\": \"SP\"\n                }\n            ],\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"PRD00001\",\n                    \"lote\": \"L2401\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"pallet\": 40196,\n                    \"qtd\": 4,\n                    \"idUn\": \"UN\"\n                },\n                {\n                    \"seq\": 2,\n                    \"codItem\": \"PRD00002\",\n                    \"lote\": \"L2390\",\n                    \"serie\": \"\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"qtd\": 10,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Um item por combinação de lote/série/C.Custo, cada um com seq próprio."
+                    },
+                    "response": [
+                        {
+                            "name": "Gravado",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\",\n            \"nrPedidoEcom\": \"PTL-000123\",\n            \"nrPedidoErp\": \"45871\",\n            \"idCli\": \"1050\",\n            \"nomeCliente\": \"12.345.678/0001-90\",\n            \"daPedido\": \"2026-11-12\",\n            \"daEntrega\": \"2026-11-14\",\n            \"codDepos\": \"ARM\",\n            \"obs\": \"Entregar no recebimento\",\n            \"validaEstoque\": true,\n            \"cliente\": [\n                {\n                    \"codigo\": \"1050\",\n                    \"tipo\": \"J\",\n                    \"nome\": \"CLIENTE A LTDA\",\n                    \"doc\": \"12.345.678/0001-90\",\n                    \"ie\": \"ISENTO\",\n                    \"endereco\": \"Rua Exemplo\",\n                    \"nrEnd\": \"100\",\n                    \"bairro\": \"Centro\",\n                    \"cep\": \"01000-000\",\n                    \"cidade\": \"Sao Paulo\",\n                    \"estado\": \"SP\"\n                }\n            ],\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"PRD00001\",\n                    \"lote\": \"L2401\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"pallet\": 40196,\n                    \"qtd\": 4,\n                    \"idUn\": \"UN\"\n                },\n                {\n                    \"seq\": 2,\n                    \"codItem\": \"PRD00002\",\n                    \"lote\": \"L2390\",\n                    \"serie\": \"\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"qtd\": 10,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Um item por combinação de lote/série/C.Custo, cada um com seq próprio."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:20:00\",\n    \"statusCode\": 200,\n    \"msg\": \"Gravado com Sucesso\"\n}"
+                        },
+                        {
+                            "name": "Sem saldo",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\",\n            \"nrPedidoEcom\": \"PTL-000123\",\n            \"nrPedidoErp\": \"45871\",\n            \"idCli\": \"1050\",\n            \"nomeCliente\": \"12.345.678/0001-90\",\n            \"daPedido\": \"2026-11-12\",\n            \"daEntrega\": \"2026-11-14\",\n            \"codDepos\": \"ARM\",\n            \"obs\": \"Entregar no recebimento\",\n            \"validaEstoque\": true,\n            \"cliente\": [\n                {\n                    \"codigo\": \"1050\",\n                    \"tipo\": \"J\",\n                    \"nome\": \"CLIENTE A LTDA\",\n                    \"doc\": \"12.345.678/0001-90\",\n                    \"ie\": \"ISENTO\",\n                    \"endereco\": \"Rua Exemplo\",\n                    \"nrEnd\": \"100\",\n                    \"bairro\": \"Centro\",\n                    \"cep\": \"01000-000\",\n                    \"cidade\": \"Sao Paulo\",\n                    \"estado\": \"SP\"\n                }\n            ],\n            \"itemPedido\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"PRD00001\",\n                    \"lote\": \"L2401\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"pallet\": 40196,\n                    \"qtd\": 4,\n                    \"idUn\": \"UN\"\n                },\n                {\n                    \"seq\": 2,\n                    \"codItem\": \"PRD00002\",\n                    \"lote\": \"L2390\",\n                    \"serie\": \"\",\n                    \"idCcusto\": \"PROJETO-A\",\n                    \"qtd\": 10,\n                    \"idUn\": \"UN\"\n                }\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Um item por combinação de lote/série/C.Custo, cada um com seq próprio."
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 10:20:00\",\n    \"statusCode\": 400,\n    \"msg\": \"Seq 1 Cod. PRD00001 Lote L2401 C.Custo PROJETO-A: saldo disponível 3 no depósito ARM insuficiente para atender 4\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Incluir pedido (formato clássico)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"00074\",\n            \"idCli\": \"002\",\n            \"nomeCliente\": \"12345678901\",\n            \"daEntrega\": \"2026-11-19\",\n            \"daPedido\": \"2026-11-12\",\n            \"qtdSku\": 1,\n            \"qtdPc\": 5,\n            \"obs\": \"OBS PEDIDO\",\n            \"nrColeta\": \"516FP\",\n            \"validaEstoque\": true,\n            \"itemPedido\": [\n                {\n                    \"nrEntrega\": \"1\",\n                    \"seq\": 10,\n                    \"seqRec\": 10,\n                    \"codItem\": \"PRD00001\",\n                    \"lote\": \"\",\n                    \"qtd\": 5,\n                    \"idUn\": \"UN\",\n                    \"obsIt\": \"\"\n                }\n            ],\n            \"volume\": [\n                {\n                    \"seq\": 1,\n                    \"barcode\": \"VOL0001\",\n                    \"peso\": 1.2,\n                    \"altura\": 0.2,\n                    \"largura\": 0.3,\n                    \"comprimento\": 0.4,\n                    \"obs\": \"\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Payload de sempre (sem série/C.Custo): validação simples por SKU + lote."
+                    }
+                },
+                {
+                    "name": "Consultar pedido por número (sem idCli)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\"\n        },\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoErp\": \"45871\"\n        },\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoEcom\": \"PTL-000123\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Modo 1: detalhe com picking/packing/expedição, lotes conferidos, peso e cubagem. idCli é opcional."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Listar pedidos por período",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"filtro\": {\n        \"idEmp\": {{idEmp}},\n        \"dataIni\": \"2026-11-01\",\n        \"dataFim\": \"2026-11-12\",\n        \"tipoData\": \"inclusao\",\n        \"pagina\": 1,\n        \"porPagina\": 50\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Modo 2: tipoData = inclusao | pedido | entrega. Máximo 100 por página."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Situação do pedido",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"idPedido\": \"PTL-000123\"\n        },\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoErp\": \"45871\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Modo 3: situação, etapas e NFs ligadas."
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                                    "pm.test('statusCode 200 no corpo', () => pm.expect(pm.response.json().statusCode).to.eql(200));"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "Em conferência",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"idPedido\": \"PTL-000123\"\n        },\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoErp\": \"45871\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pedido",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pedido"
+                                    ]
+                                },
+                                "description": "Modo 3: situação, etapas e NFs ligadas."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 15:02:11\",\n    \"statusCode\": 200,\n    \"msg\": [\n        {\n            \"seq\": 0,\n            \"busca\": {\n                \"idEmp\": 1,\n                \"idPedido\": \"PTL-000123\",\n                \"nrPedidoErp\": \"\",\n                \"nrPedidoEcom\": \"\"\n            },\n            \"encontrado\": true,\n            \"msg\": \"\",\n            \"pedidos\": [\n                {\n                    \"idEmp\": 1,\n                    \"idPedido\": \"PTL-000123\",\n                    \"nrPedidoErp\": \"45871\",\n                    \"nrPedidoEcom\": \"PTL-000123\",\n                    \"idCli\": \"1050\",\n                    \"docCliente\": \"12345678000190\",\n                    \"canal\": null,\n                    \"codDep\": \"ARM\",\n                    \"dataPedido\": \"2026-11-12\",\n                    \"dataInclusao\": \"2026-11-12 10:20\",\n                    \"dataEntrega\": \"2026-11-14\",\n                    \"cancelado\": false,\n                    \"dataCancelamento\": null,\n                    \"situacao\": \"CONFERENCIA\",\n                    \"situacaoDetalhe\": \"EM_CONFERENCIA\",\n                    \"situacaoDesc\": \"Em conferência\",\n                    \"etapas\": {\n                        \"separacao\": {\n                            \"status\": \"CONCLUIDA\",\n                            \"qtdLiberada\": 14,\n                            \"qtdSeparada\": 14,\n                            \"osAbertas\": 0,\n                            \"osFinalizadas\": 2,\n                            \"itensSemSaldoLiberado\": 0,\n                            \"inicio\": \"2026-11-12 11:02:00\",\n                            \"fim\": \"2026-11-12 11:40:00\"\n                        },\n                        \"conferencia\": {\n                            \"status\": \"EM_ANDAMENTO\",\n                            \"qtdConferida\": 4,\n                            \"volumes\": 1,\n                            \"ultimaConferencia\": \"2026-11-12 14:58:10\"\n                        },\n                        \"expedicao\": {\n                            \"status\": \"PENDENTE\"\n                        }\n                    },\n                    \"totais\": {\n                        \"itens\": 2,\n                        \"qtdSolicitada\": 14,\n                        \"qtdSeparada\": 14,\n                        \"qtdConferida\": 4,\n                        \"volumes\": 1\n                    },\n                    \"notasFiscais\": [],\n                    \"itens\": [\n                        {\n                            \"seq\": 1,\n                            \"codItem\": \"PRD00001\",\n                            \"lote\": \"L2401\",\n                            \"serie\": \"\",\n                            \"idCcusto\": \"PROJETO-A\",\n                            \"codDep\": \"ARM\",\n                            \"qtdSolicitada\": 4,\n                            \"qtdSeparada\": 4,\n                            \"qtdConferida\": 4,\n                            \"cancelado\": false,\n                            \"incluidoManualmente\": false\n                        }\n                    ]\n                }\n            ]\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Cancelar pedido",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/pedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "pedido"
+                            ]
+                        },
+                        "description": "Mesmo efeito do botão Cancelar do WMS (gera NF de devolução DEV se já separado). Pedido expedido não cancela."
+                    }
+                },
+                {
+                    "name": "Gerar separação (OS)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"pedido\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedido\": \"PTL-000123\",\n            \"prioridade\": \"1\",\n            \"deposito\": \"ARM\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/separaPedido",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "separaPedido"
+                            ]
+                        },
+                        "description": "Gera as OS de separação respeitando lote, série e centro de custo do item."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Nota fiscal de saída",
+            "item": [
+                {
+                    "name": "Enviar NF de saída (com XML)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"nota\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrNota\": \"000456\",\n            \"serie\": \"1\",\n            \"idCliente\": 1050,\n            \"nrPedido\": \"PTL-000123\",\n            \"daEmissao\": \"2026-11-12\",\n            \"naturOperacao\": \"5102\",\n            \"chaveNfe\": \"35261112345678000190550010000004561000004561\",\n            \"daAutNfe\": \"2026-11-12\",\n            \"vlTotalNf\": 520.4,\n            \"vlIpi\": 0,\n            \"vlIcms\": 62.45,\n            \"xmlNfe\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><nfeProc ...>...</nfeProc>\",\n            \"itemNota\": [\n                {\n                    \"seq\": 1,\n                    \"idProduto\": \"PRD00001\",\n                    \"descProduto\": \"PRODUTO EXEMPLO 10MG\",\n                    \"unMedida\": \"UN\",\n                    \"quantidade\": 4,\n                    \"vlUnit\": 130.1,\n                    \"vlTotal\": 520.4,\n                    \"vlIpi\": 0,\n                    \"vlIcms\": 62.45,\n                    \"naturOperacaoIt\": \"5102\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfs"
+                            ]
+                        },
+                        "description": "nrPedido liga a NF ao pedido (nº do WMS ou do ERP). xmlNfe aceita XML ou base64."
+                    }
+                },
+                {
+                    "name": "Consultar NF + XML pelo pedido",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoEcom\": \"PTL-000123\"\n        }\n    ],\n    \"incluirXml\": true,\n    \"formatoXml\": \"texto\",\n    \"incluirItens\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfs"
+                            ]
+                        },
+                        "description": "formatoXml: texto (padrão, XML puro) ou base64. Sem itens na tabela, os itens vêm do XML (origemItens = xml)."
+                    },
+                    "response": [
+                        {
+                            "name": "NF com XML",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrPedidoEcom\": \"PTL-000123\"\n        }\n    ],\n    \"incluirXml\": true,\n    \"formatoXml\": \"texto\",\n    \"incluirItens\": true\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/nfs",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "nfs"
+                                    ]
+                                },
+                                "description": "formatoXml: texto (padrão, XML puro) ou base64. Sem itens na tabela, os itens vêm do XML (origemItens = xml)."
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json; charset=utf-8"
+                                }
+                            ],
+                            "body": "{\n    \"data\": \"2026-11-12 17:10:00\",\n    \"statusCode\": 200,\n    \"msg\": [\n        {\n            \"seq\": 0,\n            \"busca\": {\n                \"idEmp\": 1,\n                \"idPedido\": \"PTL-000123\",\n                \"nrPedidoErp\": \"\",\n                \"nrPedidoEcom\": \"\",\n                \"nrNota\": \"\",\n                \"serie\": \"\",\n                \"chaveNfe\": \"\"\n            },\n            \"encontrado\": true,\n            \"msg\": \"\",\n            \"notas\": [\n                {\n                    \"idEmp\": 1,\n                    \"nrNota\": \"000456\",\n                    \"serie\": \"1\",\n                    \"idCliente\": 1050,\n                    \"chaveNfe\": \"35261112345678000190550010000004561000004561\",\n                    \"naturOperacao\": \"5102\",\n                    \"dataEmissao\": \"2026-11-12\",\n                    \"dataAutorizacao\": \"2026-11-12\",\n                    \"cancelada\": false,\n                    \"valorTotal\": 520.4,\n                    \"nrPedido\": \"PTL-000123\",\n                    \"pedidosWms\": [\n                        \"PTL-000123\"\n                    ],\n                    \"origemItens\": \"xml\",\n                    \"itens\": [\n                        {\n                            \"seq\": 1,\n                            \"codItem\": \"PRD00001\",\n                            \"descricao\": \"PRODUTO EXEMPLO 10MG\",\n                            \"ean\": \"7890000000017\",\n                            \"ncm\": \"30049099\",\n                            \"cfop\": \"5102\",\n                            \"unMedida\": \"UN\",\n                            \"quantidade\": 4,\n                            \"vlUnit\": 130.1,\n                            \"vlTotal\": 520.4,\n                            \"vlDesconto\": null,\n                            \"vlIpi\": null,\n                            \"vlIcms\": 62.45,\n                            \"naturOperacao\": \"5102\",\n                            \"pedidoCliente\": \"PTL-000123\",\n                            \"lotes\": [\n                                {\n                                    \"lote\": \"L2401\",\n                                    \"quantidade\": 4,\n                                    \"fabricacao\": \"2025-02-01\",\n                                    \"validade\": \"2027-01-31\"\n                                }\n                            ],\n                            \"infAdicional\": null,\n                            \"centroCusto\": null,\n                            \"cancelado\": false\n                        }\n                    ],\n                    \"xml\": {\n                        \"disponivel\": true,\n                        \"chaveNfe\": \"35261112345678000190550010000004561000004561\",\n                        \"origem\": \"integracao\",\n                        \"dataIntegracao\": \"2026-11-12 16:50:02\",\n                        \"formato\": \"texto\",\n                        \"conteudo\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><nfeProc xmlns=\\\"http://www.portalfiscal.inf.br/nfe\\\" versao=\\\"4.00\\\">...</nfeProc>\"\n                    }\n                }\n            ]\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Consultar NF por chave (XML em base64)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"consulta\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"chaveNfe\": \"35261112345678000190550010000004561000004561\"\n        }\n    ],\n    \"formatoXml\": \"base64\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfs"
+                            ]
+                        },
+                        "description": "base64 preserva o arquivo byte a byte (assinatura)."
+                    }
+                },
+                {
+                    "name": "Cancelar NF de saída",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"nota\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrNota\": \"000456\",\n            \"serie\": \"1\",\n            \"idCliente\": 1050\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfs"
+                            ]
+                        },
+                        "description": "Marca a NF e os itens como cancelados."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Nota fiscal de entrada",
+            "item": [
+                {
+                    "name": "Enviar NF de entrada",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"nota\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrNota\": \"000789\",\n            \"serie\": \"1\",\n            \"idFornecedor\": 2001,\n            \"daEmissao\": \"2026-11-10\",\n            \"naturOperacao\": \"1102\",\n            \"chaveNfe\": \"35261198765432000110550010000007891000007891\",\n            \"daAutNfe\": \"2026-11-10\",\n            \"vlTotalNf\": 1250,\n            \"vlIpi\": 0,\n            \"vlIcms\": 150,\n            \"itemNota\": [\n                {\n                    \"seq\": 1,\n                    \"idProduto\": \"PRD00001\",\n                    \"unMedida\": \"UN\",\n                    \"quantidade\": 100,\n                    \"vlUnit\": 12.5,\n                    \"vlTotal\": 1250,\n                    \"vlIpi\": 0,\n                    \"vlIcms\": 150,\n                    \"naturOperacaoIt\": \"1102\",\n                    \"lote\": \"L2501\",\n                    \"ValidadeLote\": \"2027-06-30\",\n                    \"serie\": \"\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfe",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfe"
+                            ]
+                        },
+                        "description": "Fornecedor por idFornecedor (ou docFornecedor = CNPJ). Item aceita lote, ValidadeLote e serie."
+                    }
+                },
+                {
+                    "name": "Consultar recebimento da NF de entrada",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"nota\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"nrNota\": \"000789\",\n            \"serie\": \"1\",\n            \"idFornecedor\": 2001\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/nfe",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "nfe"
+                            ]
+                        },
+                        "description": "Itens recebidos/conferidos com lote, validade, operador e datas."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Ordem de produção",
+            "item": [
+                {
+                    "name": "Criar e liberar OP",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"ordens\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"origem\": \"ERP\",\n            \"idOrigem\": \"98765\",\n            \"codigoOrigem\": \"OP-2026-0042\",\n            \"codItemProd\": \"ACAB001\",\n            \"descProd\": \"PRODUTO ACABADO 1\",\n            \"qtdPlanejada\": 500,\n            \"idUnid\": \"KG\",\n            \"prioridade\": 5,\n            \"dtNecessidade\": \"2026-11-13 08:00:00\",\n            \"codDepDest\": \"PRO\",\n            \"posDest\": \"MAQ_01\",\n            \"liberar\": true,\n            \"itens\": [\n                {\n                    \"seq\": 1,\n                    \"codItem\": \"INS001\",\n                    \"qtd\": 250,\n                    \"idUnid\": \"KG\",\n                    \"codDepOri\": \"ARM\",\n                    \"idOrigemItem\": \"e-1\"\n                },\n                {\n                    \"seq\": 2,\n                    \"codItem\": \"INS002\",\n                    \"qtd\": 40,\n                    \"idUnid\": \"KG\",\n                    \"pci\": \"L555\",\n                    \"idOrigemItem\": \"e-2\"\n                },\n                {\n                    \"seq\": 3,\n                    \"codItem\": \"AGUA\",\n                    \"qtd\": 200,\n                    \"idUnid\": \"L\",\n                    \"controlaWms\": 0,\n                    \"idOrigemItem\": \"e-3\"\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/ordemProducao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "ordemProducao"
+                            ]
+                        },
+                        "description": "Chave: origem + idOrigem (reenviar atualiza enquanto Aberta)."
+                    }
+                },
+                {
+                    "name": "Encerrar OP (consumo)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"ordens\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"origem\": \"ERP\",\n            \"idOrigem\": \"98765\",\n            \"acao\": \"encerrar\",\n            \"qtdProduzida\": 480,\n            \"limitarAoEntregue\": true,\n            \"consumos\": [\n                {\n                    \"idOrigemItem\": \"e-1\",\n                    \"qtd\": 242\n                },\n                {\n                    \"idOrigemItem\": \"e-2\",\n                    \"qtd\": 39.5\n                }\n            ]\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/ordemProducao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "ordemProducao"
+                            ]
+                        },
+                        "description": "Baixa o consumo do depósito fabril."
+                    }
+                },
+                {
+                    "name": "Consultar OP",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"idEmp\": {{idEmp}},\n    \"origem\": \"ERP\",\n    \"idOrigem\": \"98765\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/ordemProducao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "ordemProducao"
+                            ]
+                        },
+                        "description": "Também aceita idOp, ou lista por status/dataIni/dataFim/pagina."
+                    }
+                },
+                {
+                    "name": "Cancelar OP",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"ordens\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"origem\": \"ERP\",\n            \"idOrigem\": \"98765\",\n            \"motivo\": \"Cancelada no ERP\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/ordemProducao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "ordemProducao"
+                            ]
+                        },
+                        "description": ""
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Cadastros e estoque",
+            "item": [
+                {
+                    "name": "Produto (incluir/atualizar)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"produtos\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"idItem\": \"PRD00001\",\n            \"barcode\": \"7890000000017\",\n            \"descItem\": \"PRODUTO EXEMPLO 10MG\",\n            \"ativo\": true,\n            \"peso\": 0.15,\n            \"altura\": 0.1,\n            \"largura\": 0.05,\n            \"comprimento\": 0.12,\n            \"un\": \"UN\",\n            \"ncm\": \"30049099\",\n            \"urlImg\": \"https://exemplo.com/produto.jpg\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/produto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "produto"
+                            ]
+                        },
+                        "description": ""
+                    }
+                },
+                {
+                    "name": "Emitente (cliente/fornecedor)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"emitentes\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"codigo\": \"1050\",\n            \"nome\": \"CLIENTE A LTDA\",\n            \"doc\": \"12345678000190\",\n            \"tipo\": \"J\",\n            \"ie\": \"ISENTO\",\n            \"endereco\": \"Rua Exemplo\",\n            \"nrEnd\": \"100\",\n            \"bairro\": \"Centro\",\n            \"cidade\": \"Sao Paulo\",\n            \"estado\": \"SP\",\n            \"cep\": \"01000000\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/emitente",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "emitente"
+                            ]
+                        },
+                        "description": ""
+                    }
+                },
+                {
+                    "name": "Consultar emitente",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"emitentes\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"docFiscal\": \"12345678000190\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/emitente",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "emitente"
+                            ]
+                        },
+                        "description": "Por docFiscal ou idEmitente."
+                    }
+                },
+                {
+                    "name": "Consultar posições",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"posicao\": {\n        \"posicao_de\": \"\",\n        \"posicao_ate\": \"ZZZZZZZZ\",\n        \"somenteVazias\": false,\n        \"somenteAtivas\": true,\n        \"reg_pag\": 300,\n        \"pag\": 1\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/posicao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "posicao"
+                            ]
+                        },
+                        "description": ""
+                    }
+                },
+                {
+                    "name": "Movimentação de estoque",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"movimentacao\": {\n        \"tipoOperacao\": 1,\n        \"item\": \"PRD00001\",\n        \"posicao\": \"A01-01-A\",\n        \"quantidade\": 10,\n        \"deposito\": \"ARM\",\n        \"lote\": \"L2401\",\n        \"volume\": \"\",\n        \"observacao\": \"Ajuste via API\",\n        \"centroCusto\": \"PROJETO-A\"\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/movimentacao",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "movimentacao"
+                            ]
+                        },
+                        "description": "Ver tipos de operação na página Movimentação."
+                    }
+                },
+                {
+                    "name": "Ordem de serviço (armazenagem)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"ambiente\": \"{{ambiente}}\",\n    \"os\": [\n        {\n            \"idEmp\": {{idEmp}},\n            \"codItem\": \"PRD00001\",\n            \"qtd\": 10,\n            \"idAtiv\": \"ARM\",\n            \"idUnid\": \"UN\",\n            \"posOrig\": \"REC01\",\n            \"user\": \"integracao\",\n            \"depOrig\": \"ARM\",\n            \"lote\": \"L2401\",\n            \"pedido\": \"\",\n            \"etiqueta\": \"\",\n            \"nrNf\": \"000789\"\n        }\n    ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/os",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "os"
+                            ]
+                        },
+                        "description": ""
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://apphom.awmaterial.com.br/api/v2",
+            "type": "string"
+        },
+        {
+            "key": "idCcusto",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "idCli",
+            "value": "1050",
+            "type": "string"
+        },
+        {
+            "key": "docCliente",
+            "value": "12345678000190",
+            "type": "string"
+        },
+        {
+            "key": "codItem",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "codDep",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "lote",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "serie",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "pallet",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "nrPedidoPortal",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "dataEntrega",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

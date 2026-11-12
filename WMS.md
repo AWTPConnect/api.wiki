@@ -18,6 +18,62 @@ A API é **RESTful**, troca `JSON` e usa `HTTP Status Codes`. Toda chamada leva 
 
 ---
 
+### Fluxo de operações / Operations flow
+
+![Fluxo do WMS AWMaterial com os endpoints de cada etapa](img/wms-fluxo.svg)
+
+Cada etapa mostra o endpoint da API que a alimenta ou consulta. Os pontos coloridos percorrem os três caminhos: **entrada** (verde), **saída/pedido** (azul) e **produção** (laranja); **transporte** em roxo.
+
+| Etapa | Quem faz | Endpoint | Página |
+| --- | --- | --- | --- |
+| Recebimento fiscal | ERP | `POST /nfe` | [NF de Entrada](WMS-Nota-Fiscal-de-Entrada-(Input)) |
+| Recebimento físico e armazenagem | WMS (coletor) · OS por API | `POST /os` | [OS / Atividade](WMS-OS-Atividade-(Activity)) |
+| Saldo disponível | ERP / portal | `GET /saldo` (`filtro`) | [Saldo](WMS-Consulta-Saldo-(Balance)) |
+| Pedido de venda | ERP / portal | `POST /pedido` | [Pedido](WMS-Pedido-(Order)) |
+| Separação | WMS ou ERP | `POST /separaPedido` | [Pedido](WMS-Pedido-(Order)#geração-de-ordem-de-serviço-separa-pedido--generate-picking-tasks) |
+| Picking, conferência, expedição | WMS (coletor) | `GET /pedido` (`consulta`) acompanha | [Pedido](WMS-Pedido-(Order)#modo-3--consulta-de-situação--mode-3--status-query) |
+| Faturamento | ERP | `POST /nfs` (+ `xmlNfe`) · `GET /nfs` | [NF de Saída](WMS-Nota-Fiscal-de-Saida-(Invoice)) |
+| Ordem de produção e consumo | ERP | `POST /ordemProducao` (`acao: encerrar`) | [Ordem de Produção](WMS-Ordem-de-Produção-(Production-Order)) |
+| Ocorrências, CONEMB, conciliação | Transportadora / TMS | — | — |
+
+<details>
+<summary>Versão em texto (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+  subgraph ERP["ERP / Portal"]
+    PC[Pedido de compra] --> RF["Recebimento fiscal<br/>POST /nfe"] --> SAL["Saldo disponível<br/>GET /saldo"]
+    SAL --> PV["Pedido de venda<br/>POST /pedido"]
+    OP["Ordem de produção<br/>POST /ordemProducao"]
+    ENC["Apontamento / consumo<br/>acao: encerrar"]
+    FAT["Faturamento NF-e<br/>POST /nfs"] --> BO["Acompanhamento<br/>GET /pedido · GET /nfs"]
+  end
+  subgraph WMS["WMS"]
+    RFI[Recebimento físico] --> ARM["Armazenagem<br/>POST /os"]
+    SEP["Separação<br/>POST /separaPedido"] --> PIC[Picking] --> D{OP?}
+    D -- pedido --> CONF[Conferência / packing] --> EXP[Expedição]
+    D -- OP --> MAQ[Entrega na máquina]
+  end
+  subgraph TR["Transporte"]
+    OCO[Ocorrências] --> CNB[CONEMB / CT-e] --> CON[Conciliação de frete]
+  end
+  PC --> RFI
+  ARM --> SAL
+  PV --> SEP
+  OP --> SEP
+  MAQ --> ENC
+  CONF --> FAT
+  EXP --> OCO
+  CON --> BO
+```
+</details>
+
+### Testar no Postman
+
+Baixe a [collection do Postman](WMS-Postman) com todos os endpoints e exemplos prontos — inclusive a sequência saldo → pedido → situação → NF.
+
+---
+
 ### Endpoints
 
 | Rota | Métodos | Para que serve | Página |
@@ -63,5 +119,3 @@ A API é **RESTful**, troca `JSON` e usa `HTTP Status Codes`. Toda chamada leva 
 | `500` | Serviço indisponível / Unavailable |
 
 Toda resposta tem o formato `{ "data": "AAAA-MM-DD HH:MM:SS", "statusCode": 200, "msg": ... }`.
-
-![img_001_fluxo](https://user-images.githubusercontent.com/93733255/170597809-6e83f1b8-9aad-4416-8c38-15d035f8ecdc.png)

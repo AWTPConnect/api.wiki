@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 600" width="1320" height="600" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Fluxo do WMS AWMaterial e endpoints da API</title>
+<desc id="d">Entrada: pedido de compra, recebimento fiscal (POST /nfe), recebimento físico, armazenagem (POST /os), saldo (GET /saldo). Saída: pedido de venda (POST /pedido), separação (POST /separaPedido), picking, conferência, faturamento (POST /nfs), expedição e acompanhamento (GET /pedido, GET /nfs). Produção: ordem de produção (POST /ordemProducao), separação, entrega na máquina, apontamento. Transporte: ocorrências, conhecimento e conciliação de frete.</desc>
+<style>
+:root{--bg:#ffffff;--lane:#f6f8fa;--lane2:#eef1f5;--line:#d0d7de;--box:#ffffff;--txt:#1f2328;--sub:#59636e;--chip:#eaeef2;--in:#16a34a;--out:#2563eb;--op:#ea580c;--tr:#7c3aed}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--lane:#161b22;--lane2:#11161d;--line:#30363d;--box:#1c2128;--txt:#e6edf3;--sub:#9198a1;--chip:#262c36}}
+.bg{fill:var(--bg)} .lane{fill:var(--lane)} .lane2{fill:var(--lane2)} .sep{stroke:var(--line)}
+.lbl{fill:var(--sub);font-size:13px;font-weight:600;letter-spacing:.5px}
+.box{fill:var(--box);stroke-width:1.6} .tt{fill:var(--txt);font-size:12.5px;font-weight:600}
+.chip{fill:var(--chip)} .ct{fill:var(--sub);font-size:10px;font-family:Consolas,Menlo,monospace}
+.c{fill:none;stroke-width:2;stroke-dasharray:6 5;animation:flui 1.2s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-11}}
+.in{stroke:var(--in)} .out{stroke:var(--out)} .op{stroke:var(--op)} .tr{stroke:var(--tr)}
+.fin{fill:var(--in)} .fout{fill:var(--out)} .fop{fill:var(--op)} .ftr{fill:var(--tr)}
+.h1{fill:var(--txt);font-size:17px;font-weight:700} .lg{fill:var(--sub);font-size:12px}
+@media (prefers-reduced-motion: reduce){.c{animation:none}}
+</style>
+<defs>
+<marker id="a-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fin"/></marker>
+<marker id="a-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fout"/></marker>
+<marker id="a-op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fop"/></marker>
+<marker id="a-tr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ftr"/></marker>
+</defs>
+<rect class="bg" width="1320" height="600" rx="12"/>
+<text x="24" y="32" class="h1">WMS AWMaterial — fluxo e endpoints da API</text>
+<circle cx="640" cy="27" r="6" class="fin"/><text x="652" y="31" class="lg">Entrada</text>
+<circle cx="790" cy="27" r="6" class="fout"/><text x="802" y="31" class="lg">Saída (pedido)</text>
+<circle cx="940" cy="27" r="6" class="fop"/><text x="952" y="31" class="lg">Produção</text>
+<circle cx="1090" cy="27" r="6" class="ftr"/><text x="1102" y="31" class="lg">Transporte</text>
+<rect class="lane" x="10" y="50" width="1300" height="190"/>
+<rect class="lane2" x="10" y="240" width="1300" height="200"/>
+<rect class="lane" x="10" y="440" width="1300" height="150"/>
+<line class="sep" x1="10" x2="1310" y1="240" y2="240"/><line class="sep" x1="10" x2="1310" y1="440" y2="440"/><line class="sep" x1="44" x2="44" y1="50" y2="590"/>
+<text class="lbl" transform="translate(32 145) rotate(-90)" text-anchor="middle">ERP / PORTAL</text>
+<text class="lbl" transform="translate(32 340) rotate(-90)" text-anchor="middle">WMS</text>
+<text class="lbl" transform="translate(32 515) rotate(-90)" text-anchor="middle">TRANSPORTE</text>
+<path d="M210 105 H234" class="c in" marker-end="url(#a-in)"/>
+<path d="M390 105 H414" class="c in" marker-end="url(#a-in)"/>
+<path d="M135 130 V262" class="c in" marker-end="url(#a-in)"/>
+<path d="M210 293 H234" class="c in" marker-end="url(#a-in)"/>
+<path d="M390 293 H405 V122 H414" class="c in" marker-end="url(#a-in)"/>
+<path d="M495 130 V159" class="c out" marker-end="url(#a-out)"/>
+<path d="M495 215 V354" class="c out" marker-end="url(#a-out)"/>
+<path d="M570 385 H594" class="c out" marker-end="url(#a-out)"/>
+<path d="M750 385 H819" class="c out" marker-end="url(#a-out)"/>
+<path d="M885 385 H954" class="c out" marker-end="url(#a-out)"/>
+<path d="M1035 360 V136" class="c out" marker-end="url(#a-out)"/>
+<path d="M1110 105 H1134" class="c out" marker-end="url(#a-out)"/>
+<path d="M1110 385 H1134" class="c out" marker-end="url(#a-out)"/>
+<path d="M1215 410 V455 H855 V469" class="c tr" marker-end="url(#a-tr)"/>
+<path d="M930 500 H954" class="c tr" marker-end="url(#a-tr)"/>
+<path d="M1110 500 H1134" class="c tr" marker-end="url(#a-tr)"/>
+<path d="M1290 500 H1305 V112 H1296" class="c tr" marker-end="url(#a-tr)"/>
+<path d="M675 215 V232 H530 V354" class="c op" marker-end="url(#a-op)"/>
+<path d="M855 355 V324" class="c op" marker-end="url(#a-op)"/>
+<path d="M855 268 V221" class="c op" marker-end="url(#a-op)"/>
+<g id="pc"><rect class="box in" x="60" y="80" width="150" height="50" rx="9"/><text class="tt" x="135" y="100" text-anchor="middle">Pedido de compra</text><rect class="chip" x="90.8" y="108" width="88.4" height="16" rx="8"/><text class="ct" x="135" y="120" text-anchor="middle">planejamento</text></g>
+<g id="rf"><rect class="box in" x="240" y="80" width="150" height="50" rx="9"/><text class="tt" x="315" y="100" text-anchor="middle">Recebimento fiscal</text><rect class="chip" x="280.1" y="108" width="69.8" height="16" rx="8"/><text class="ct" x="315" y="120" text-anchor="middle">POST /nfe</text></g>
+<g id="sal"><rect class="box in" x="420" y="80" width="150" height="50" rx="9"/><text class="tt" x="495" y="100" text-anchor="middle">Saldo disponível</text><rect class="chip" x="457" y="108" width="76" height="16" rx="8"/><text class="ct" x="495" y="120" text-anchor="middle">GET /saldo</text></g>
+<g id="fat"><rect class="box out" x="960" y="80" width="150" height="50" rx="9"/><text class="tt" x="1035" y="100" text-anchor="middle">Faturamento (NF-e)</text><rect class="chip" x="972.2" y="108" width="125.6" height="16" rx="8"/><text class="ct" x="1035" y="120" text-anchor="middle">POST /nfs + xmlNfe</text></g>
+<g id="bo"><rect class="box out" x="1140" y="80" width="150" height="50" rx="9"/><text class="tt" x="1215" y="100" text-anchor="middle">Acompanhamento</text><rect class="chip" x="1152.2" y="108" width="125.6" height="16" rx="8"/><text class="ct" x="1215" y="120" text-anchor="middle">GET /pedido · /nfs</text></g>
+<g id="pv"><rect class="box out" x="420" y="165" width="150" height="50" rx="9"/><text class="tt" x="495" y="185" text-anchor="middle">Pedido de venda</text><rect class="chip" x="450.8" y="193" width="88.4" height="16" rx="8"/><text class="ct" x="495" y="205" text-anchor="middle">POST /pedido</text></g>
+<g id="op"><rect class="box op" x="600" y="165" width="150" height="50" rx="9"/><text class="tt" x="675" y="185" text-anchor="middle">Ordem de produção</text><rect class="chip" x="609.1" y="193" width="131.8" height="16" rx="8"/><text class="ct" x="675" y="205" text-anchor="middle">POST /ordemProducao</text></g>
+<g id="enc"><rect class="box op" x="780" y="165" width="150" height="50" rx="9"/><text class="tt" x="855" y="185" text-anchor="middle">Apontamento/consumo</text><rect class="chip" x="804.6" y="193" width="100.8" height="16" rx="8"/><text class="ct" x="855" y="205" text-anchor="middle">acao: encerrar</text></g>
+<g id="rfi"><rect class="box in" x="60" y="268" width="150" height="50" rx="9"/><text class="tt" x="135" y="288" text-anchor="middle">Recebimento físico</text><rect class="chip" x="106.3" y="296" width="57.4" height="16" rx="8"/><text class="ct" x="135" y="308" text-anchor="middle">coletor</text></g>
+<g id="arm"><rect class="box in" x="240" y="268" width="150" height="50" rx="9"/><text class="tt" x="315" y="288" text-anchor="middle">Armazenagem</text><rect class="chip" x="283.2" y="296" width="63.6" height="16" rx="8"/><text class="ct" x="315" y="308" text-anchor="middle">POST /os</text></g>
+<g id="maq"><rect class="box op" x="780" y="268" width="150" height="50" rx="9"/><text class="tt" x="855" y="288" text-anchor="middle">Entrega na máquina</text><rect class="chip" x="817" y="296" width="76" height="16" rx="8"/><text class="ct" x="855" y="308" text-anchor="middle">OS OP-&lt;id&gt;</text></g>
+<g id="sep"><rect class="box out" x="420" y="360" width="150" height="50" rx="9"/><text class="tt" x="495" y="380" text-anchor="middle">Separação (OS)</text><rect class="chip" x="432.2" y="388" width="125.6" height="16" rx="8"/><text class="ct" x="495" y="400" text-anchor="middle">POST /separaPedido</text></g>
+<g id="pic"><rect class="box out" x="600" y="360" width="150" height="50" rx="9"/><text class="tt" x="675" y="380" text-anchor="middle">Picking</text><rect class="chip" x="646.3" y="388" width="57.4" height="16" rx="8"/><text class="ct" x="675" y="400" text-anchor="middle">coletor</text></g>
+<g id="conf"><rect class="box out" x="960" y="360" width="150" height="50" rx="9"/><text class="tt" x="1035" y="380" text-anchor="middle">Conferência/packing</text><rect class="chip" x="1006.3" y="388" width="57.4" height="16" rx="8"/><text class="ct" x="1035" y="400" text-anchor="middle">coletor</text></g>
+<g id="exp"><rect class="box out" x="1140" y="360" width="150" height="50" rx="9"/><text class="tt" x="1215" y="380" text-anchor="middle">Expedição</text><rect class="chip" x="1148" y="388" width="134" height="16" rx="8"/><text class="ct" x="1215" y="400" text-anchor="middle">GET /pedido situação</text></g>
+<g id="oco"><rect class="box tr" x="780" y="475" width="150" height="50" rx="9"/><text class="tt" x="855" y="495" text-anchor="middle">Ocorrências</text><rect class="chip" x="829.4" y="503" width="51.2" height="16" rx="8"/><text class="ct" x="855" y="515" text-anchor="middle">OCOREN</text></g>
+<g id="cnb"><rect class="box tr" x="960" y="475" width="150" height="50" rx="9"/><text class="tt" x="1035" y="495" text-anchor="middle">Conhecimento</text><rect class="chip" x="987.7" y="503" width="94.6" height="16" rx="8"/><text class="ct" x="1035" y="515" text-anchor="middle">CONEMB / CT-e</text></g>
+<g id="con"><rect class="box tr" x="1140" y="475" width="150" height="50" rx="9"/><text class="tt" x="1215" y="495" text-anchor="middle">Conciliação de frete</text><rect class="chip" x="1198.7" y="503" width="32.6" height="16" rx="8"/><text class="ct" x="1215" y="515" text-anchor="middle">TMS</text></g>
+<g id="decisao"><path d="M855 355 L885 385 L855 415 L825 385 Z" class="box out"/><text class="tt" x="855" y="389" text-anchor="middle" font-size="11">OP?</text></g>
+<text class="ct" x="896" y="377">pedido</text><text class="ct" x="862" y="347">OP</text>
+<circle r="6" class="fin" opacity=".95"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M135 105 H495"/></circle>
+<circle r="6" class="fin" opacity=".95"><animateMotion dur="7s" begin="1.5s" repeatCount="indefinite" path="M135 130 V293 H405 V122 H495"/></circle>
+<circle r="6" class="fout" opacity=".95"><animateMotion dur="9s" begin="0.5s" repeatCount="indefinite" path="M495 130 V385 H1035 V105 H1215"/></circle>
+<circle r="6" class="fout" opacity=".95"><animateMotion dur="9s" begin="4s" repeatCount="indefinite" path="M1110 385 H1215 V455 H855 V500 H1305 V105 H1215"/></circle>
+<circle r="6" class="fop" opacity=".95"><animateMotion dur="8s" begin="2s" repeatCount="indefinite" path="M675 215 V232 H530 V385 H855 V190"/></circle>
+<text x="1296" y="588" class="lg" text-anchor="end">AWTP · cada etapa com o endpoint da API</text>
+</svg>

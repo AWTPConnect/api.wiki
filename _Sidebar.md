@@ -3,6 +3,7 @@
 **WMS (AWMaterial)**
 * [Visão geral](WMS)
 * [Autenticação](WMS-Autenticação-(Authentication))
+* [Collection do Postman](WMS-Postman)
 * [Fluxo: pedido a partir do saldo](WMS-Fluxo-Portal-de-Pedidos-(Order-Portal-Flow))
 * [Saldo](WMS-Consulta-Saldo-(Balance))
 * [Pedido](WMS-Pedido-(Order))
