@@ -213,7 +213,7 @@ curl --location --request DELETE 'https://app.awmaterial.com.br/api/v2/nfs' \
 | `consulta[].nrNota` + `serie` | Número e série da NF (`serie` opcional) / Invoice number and series | `String` |
 | `consulta[].chaveNfe` | Chave de 44 dígitos / 44-digit key | `String` |
 | `incluirXml` | Padrão `true` / Default `true` | `Boolean` |
-| `formatoXml` | `base64` (padrão) ou `texto` / `base64` (default) or `texto` (raw) | `String` |
+| `formatoXml` | `texto` (padrão: XML puro, como foi autorizado) ou `base64` / `texto` (default, raw XML) or `base64` | `String` |
 | `incluirItens` | Padrão `true` / Default `true` | `Boolean` |
 
 Em cada busca informe `idEmp` e **uma** forma de achar a nota: pelo pedido (`idPedido`, `nrPedidoErp` ou `nrPedidoEcom`), pelo número (`nrNota` + `serie`) ou pela `chaveNfe`.
@@ -227,7 +227,7 @@ Em cada busca informe `idEmp` e **uma** forma de achar a nota: pelo pedido (`idP
         { "idEmp": 1, "nrNota": "000456", "serie": "1" }
     ],
     "incluirXml": true,
-    "formatoXml": "base64"
+    "formatoXml": "texto"
 }
 ```
 
@@ -252,6 +252,7 @@ curl --location --request GET 'https://apphom.awmaterial.com.br/api/v2/nfs' \
 | `.idTransportadora`, `.ufDestino`, `.municipioDestino`, `.cepDestino`, `.romaneio` | Transporte / transport |
 | `.nrPedido`, `.nrPedidoEcom`, `.pedidosWms` | Pedido informado na NF e pedidos do WMS que levaram a ela / order on the invoice and WMS orders that matched |
 | `.itens[]` | `seq`, `codItem`, `unMedida`, `quantidade`, `vlUnit`, `vlTotal`, `vlIpi`, `vlIcms`, `naturOperacao`, `centroCusto`, `cancelado` |
+| `.origemItens` | `nf_sai_item` (itens enviados pelo ERP no POST /nfs) ou `xml` (lidos do XML autorizado quando o ERP mandou só o XML; aí cada item traz também `descricao`, `ean`, `ncm`, `cfop`, `vlDesconto`, `pedidoCliente`, `infAdicional` e `lotes[]` com `lote`, `quantidade`, `fabricacao`, `validade`) |
 | `.xml` | `disponivel`, `chaveNfe`, `origem` (`integracao` = veio pelo POST, `manual` = anexado na tela), `dataIntegracao`, `formato`, `conteudo` |
 
 **EXEMPLO DE RETORNO / RESPONSE EXAMPLE**
@@ -303,8 +304,8 @@ curl --location --request GET 'https://apphom.awmaterial.com.br/api/v2/nfs' \
                         "chaveNfe": "35261112345678000190550010000004561000004561",
                         "origem": "integracao",
                         "dataIntegracao": "2026-11-11 16:50:02",
-                        "formato": "base64",
-                        "conteudo": "PD94bWwgdmVyc2lvbj0iMS4wIi4uLg=="
+                        "formato": "texto",
+                        "conteudo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><nfeProc xmlns=\"http://www.portalfiscal.inf.br/nfe\" versao=\"4.00\">...</nfeProc>"
                     }
                 }
             ]
@@ -313,5 +314,6 @@ curl --location --request GET 'https://apphom.awmaterial.com.br/api/v2/nfs' \
 }
 ```
 
+> * `formatoXml: "texto"` devolve o XML exatamente como gravado (dentro do JSON as aspas aparecem escapadas `\"`, normal em qualquer string JSON). Para gravar o arquivo `.xml` preservando a assinatura byte a byte, prefira `"base64"`.
 > * Sem XML gravado: `"xml": { "disponivel": false, "msg": "..." }`. / Without stored XML, `disponivel` is `false`.
 > * Nada encontrado volta `200` com `encontrado: false`; `400` só quando nenhuma busca é válida.
