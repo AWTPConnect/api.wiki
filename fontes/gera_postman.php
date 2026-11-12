@@ -21,7 +21,8 @@ function exemplo(string $nome, array $req, int $code, $body): array {
 function req(string $nome, string $metodo, string $rota, array $body, string $desc, array $opt = []): array {
     $r = ['method' => $metodo, 'header' => [['key' => 'Content-Type', 'value' => 'application/json'], ['key' => 'Accept', 'value' => 'application/json']],
           'body' => corpo($body), 'url' => url($rota), 'description' => $desc];
-    $it = ['name' => $nome, 'request' => $r];
+    // sem isto o Postman descarta o corpo dos GET na importação (a API v2 lê os filtros do corpo)
+    $it = ['name' => $nome, 'protocolProfileBehavior' => ['disableBodyPruning' => true], 'request' => $r];
     $ev = [];
     if (!empty($opt['pre']))  $ev[] = ['listen' => 'prerequest', 'script' => ['type' => 'text/javascript', 'exec' => explode("\n", $opt['pre'])]];
     if (!empty($opt['test'])) $ev[] = ['listen' => 'test', 'script' => ['type' => 'text/javascript', 'exec' => explode("\n", $opt['test'])]];

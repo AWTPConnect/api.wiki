@@ -27,6 +27,9 @@
             "item": [
                 {
                     "name": "1. Saldo disponível (escolhe a linha)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -175,6 +178,9 @@
                 },
                 {
                     "name": "2. Incluir pedido com a linha escolhida",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -327,6 +333,9 @@
                 },
                 {
                     "name": "3. Situação do pedido",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -424,6 +433,9 @@
                 },
                 {
                     "name": "4. NF de saída + XML do pedido",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -522,6 +534,9 @@
             "item": [
                 {
                     "name": "Saldo detalhado (lote, série, C.Custo, pallet, validade)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -616,6 +631,9 @@
                 },
                 {
                     "name": "Saldo simples (por posição)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -656,6 +674,9 @@
             "item": [
                 {
                     "name": "Incluir pedido (lote / série / C.Custo)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -783,6 +804,9 @@
                 },
                 {
                     "name": "Incluir pedido (formato clássico)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -818,6 +842,9 @@
                 },
                 {
                     "name": "Consultar pedido por número (sem idCli)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -865,6 +892,9 @@
                 },
                 {
                     "name": "Listar pedidos por período",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -912,6 +942,9 @@
                 },
                 {
                     "name": "Situação do pedido",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1006,6 +1039,9 @@
                 },
                 {
                     "name": "Cancelar pedido",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "DELETE",
                         "header": [
@@ -1041,6 +1077,9 @@
                 },
                 {
                     "name": "Gerar separação (OS)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1081,6 +1120,9 @@
             "item": [
                 {
                     "name": "Enviar NF de saída (com XML)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1116,6 +1158,9 @@
                 },
                 {
                     "name": "Consultar NF + XML pelo pedido",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1198,6 +1243,9 @@
                 },
                 {
                     "name": "Consultar NF por chave (XML em base64)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1233,6 +1281,9 @@
                 },
                 {
                     "name": "Cancelar NF de saída",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "DELETE",
                         "header": [
@@ -1273,6 +1324,9 @@
             "item": [
                 {
                     "name": "Enviar NF de entrada",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1308,6 +1362,9 @@
                 },
                 {
                     "name": "Consultar recebimento da NF de entrada",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1348,6 +1405,9 @@
             "item": [
                 {
                     "name": "Criar e liberar OP",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1383,6 +1443,9 @@
                 },
                 {
                     "name": "Encerrar OP (consumo)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1418,6 +1481,9 @@
                 },
                 {
                     "name": "Consultar OP",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1453,6 +1519,9 @@
                 },
                 {
                     "name": "Cancelar OP",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "DELETE",
                         "header": [
@@ -1493,6 +1562,9 @@
             "item": [
                 {
                     "name": "Produto (incluir/atualizar)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1528,6 +1600,9 @@
                 },
                 {
                     "name": "Emitente (cliente/fornecedor)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1563,6 +1638,9 @@
                 },
                 {
                     "name": "Consultar emitente",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1598,6 +1676,9 @@
                 },
                 {
                     "name": "Consultar posições",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "GET",
                         "header": [
@@ -1633,6 +1714,9 @@
                 },
                 {
                     "name": "Movimentação de estoque",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
@@ -1668,6 +1752,9 @@
                 },
                 {
                     "name": "Ordem de serviço (armazenagem)",
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    },
                     "request": {
                         "method": "POST",
                         "header": [
