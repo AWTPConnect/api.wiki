@@ -11,7 +11,7 @@ Guide for an **order portal** where the customer picks items from the real WMS s
 4. GET  /nfs     (consulta)    -> NF de saída + XML autorizado
 ```
 
-Todas as chamadas usam [Basic Auth](Autenticação---(Authentication)) e o campo `ambiente` no corpo JSON (também no GET).
+Todas as chamadas usam [Basic Auth](WMS-Autenticação-(Authentication)) e o campo `ambiente` no corpo JSON (também no GET).
 
 | Ambiente / Environment | URL base |
 | --- | --- |
@@ -22,7 +22,7 @@ Todas as chamadas usam [Basic Auth](Autenticação---(Authentication)) e o campo
 
 ## 1. Consultar o saldo / Query the stock
 
-`GET /saldo` com o objeto `filtro` ([detalhe](Consulta-Saldo-(Balance)#modo-detalhado--detailed-mode)).
+`GET /saldo` com o objeto `filtro` ([detalhe](WMS-Consulta-Saldo-(Balance)#modo-detalhado--detailed-mode)).
 
 ```json
 {
@@ -48,7 +48,7 @@ Use `codItem`, `codDep`, `lote`, `serie` e `idCcusto` da linha escolhida no item
 
 ## 2. Incluir o pedido / Create the order
 
-`POST /pedido` ([detalhe](Pedido-(Order)#envio-de-um-pedido--send-order)). Um item por combinação de lote/série/C.Custo:
+`POST /pedido` ([detalhe](WMS-Pedido-(Order)#envio-de-um-pedido--send-order)). Um item por combinação de lote/série/C.Custo:
 
 ```json
 {
@@ -80,7 +80,7 @@ Quando algum item traz `serie`, `idCcusto` ou `pallet`, o WMS valida **igual à 
 
 ## 3. Acompanhar a situação / Track the status
 
-`GET /pedido` com `consulta` ([detalhe](Pedido-(Order)#modo-3--consulta-de-situação--mode-3--status-query)). Busca por `idPedido`, `nrPedidoErp` ou `nrPedidoEcom`:
+`GET /pedido` com `consulta` ([detalhe](WMS-Pedido-(Order)#modo-3--consulta-de-situação--mode-3--status-query)). Busca por `idPedido`, `nrPedidoErp` ou `nrPedidoEcom`:
 
 ```json
 { "ambiente": "<ambiente>", "consulta": [ { "idEmp": 1, "nrPedidoEcom": "PTL-000123" } ] }
@@ -99,7 +99,7 @@ Quando algum item traz `serie`, `idCcusto` ou `pallet`, o WMS valida **igual à 
 
 ## 4. Nota fiscal e XML / Invoice and XML
 
-`GET /nfs` com `consulta` ([detalhe](Nota-Fiscal-de-Saida-(Invoice)#consulta-de-nota-fiscal-de-saída--query-outbound-invoice)):
+`GET /nfs` com `consulta` ([detalhe](WMS-Nota-Fiscal-de-Saida-(Invoice)#consulta-de-nota-fiscal-de-saída--query-outbound-invoice)):
 
 ```json
 { "ambiente": "<ambiente>", "consulta": [ { "idEmp": 1, "nrPedidoEcom": "PTL-000123" } ], "incluirXml": true, "formatoXml": "base64" }

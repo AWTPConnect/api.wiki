@@ -11,7 +11,7 @@ Este endpoint controla as operações de Pedido de Venda. / This endpoint contro
 
 URL base: `https://app.awmaterial.com.br/api/v2/` — homologação / staging: `https://apphom.awmaterial.com.br/api/v2/`.
 
-Montando pedido a partir do saldo? Veja o [fluxo do portal de pedidos](Fluxo-Portal-de-Pedidos-(Order-Portal-Flow)).
+Montando pedido a partir do saldo? Veja o [fluxo do portal de pedidos](WMS-Fluxo-Portal-de-Pedidos-(Order-Portal-Flow)).
 
 ---
 
@@ -303,7 +303,7 @@ Novo em 2026-11. Encontra o pedido por **um ou mais** de: `idPedido` (nº no WMS
 | `.etapas.conferencia` | `status`, `qtdConferida`, `volumes`, `ultimaConferencia` |
 | `.etapas.expedicao` | `status` |
 | `.totais` | `itens`, `qtdSolicitada`, `qtdSeparada`, `qtdConferida`, `volumes` |
-| `.notasFiscais[]` | NFs de saída ligadas: `nrNota`, `serie`, `idCliente`, `chaveNfe`, `dataEmissao`, `dataAutorizacao`, `cancelada`, `valorTotal`, `temXml` — detalhe e XML em [GET /nfs](Nota-Fiscal-de-Saida-(Invoice)#consulta-de-nota-fiscal-de-saída--query-outbound-invoice) |
+| `.notasFiscais[]` | NFs de saída ligadas: `nrNota`, `serie`, `idCliente`, `chaveNfe`, `dataEmissao`, `dataAutorizacao`, `cancelada`, `valorTotal`, `temXml` — detalhe e XML em [GET /nfs](WMS-Nota-Fiscal-de-Saida-(Invoice)#consulta-de-nota-fiscal-de-saída--query-outbound-invoice) |
 | `.itens[]` | `seq`, `codItem`, `lote`, `serie`, `idCcusto`, `codDep`, `qtdSolicitada`, `qtdSeparada`, `qtdConferida`, `cancelado`, `incluidoManualmente` |
 
 ```json

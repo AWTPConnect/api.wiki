@@ -3,7 +3,7 @@
 O endpoint tem dois modos / Two modes:
 
 * **Modo simples** (`saldo`, abaixo): uma linha por posição, como sempre foi.
-* **[Modo detalhado](#modo-detalhado--detailed-mode)** (`filtro`, novo em 2026-11): uma linha por SKU + depósito + lote + série + centro de custo, com validade, pallets e quantidade disponível real. É o modo para montar pedido a partir do saldo ([fluxo](Fluxo-Portal-de-Pedidos-(Order-Portal-Flow))).
+* **[Modo detalhado](#modo-detalhado--detailed-mode)** (`filtro`, novo em 2026-11): uma linha por SKU + depósito + lote + série + centro de custo, com validade, pallets e quantidade disponível real. É o modo para montar pedido a partir do saldo ([fluxo](WMS-Fluxo-Portal-de-Pedidos-(Order-Portal-Flow))).
 
 ---
 
