@@ -69,7 +69,9 @@ Montando pedido a partir do saldo? Veja o [fluxo do portal de pedidos](WMS-Fluxo
 | `obsIt` | Observação do item / Item note | `String` |
 | `lotes[]` | Alternativa: várias quantidades por lote (`lote`, `quantidade`, e opcionais `serie`, `idCcusto`, `codDep`, `pallet`) / Alternative: quantities per lot | `Array<Object>` |
 
-> **Um lote por item.** Prefira um `itemPedido` (com `seq` próprio) para cada combinação de lote/série/C.Custo. A lista `lotes[]` grava todas as linhas com o mesmo `seq`, e o WMS mantém só a primeira. / Prefer one `itemPedido` (own `seq`) per lot/serial/cost-center combination; `lotes[]` lines share the item `seq` and only the first is kept.
+> **`lotes[]` grava uma linha por lote.** O 1º lote fica com o `seq` do item; os seguintes recebem `seq` novos a partir do maior `seq` do pedido, na ordem do JSON (o reenvio do mesmo JSON cai nos mesmos `seq`). Todas as linhas mantêm o `seqRec` do item, que aponta a linha de origem no ERP. Mandar um `itemPedido` por lote/série/C.Custo, cada um com `seq` próprio, também funciona. / `lotes[]` writes one line per lot: the 1st keeps the item `seq`, the others get new `seq` values after the highest `seq` in the order, in JSON order; all keep the item `seqRec`. One `itemPedido` per lot/serial/cost center (own `seq`) also works.
+>
+> Antes de 2026-12-02 a API gravava só o 1º lote da lista. / Before 2026-12-02 only the first lot of the list was stored.
 
 ### Validação de saldo / Stock validation
 
