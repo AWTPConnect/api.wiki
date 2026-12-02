@@ -85,6 +85,10 @@ curl --location --request GET 'https://app.awmaterial.com.br/api/v2/saldo' \
 | `msg[].lote`      | Lote do produto / Product lot/batch              | `String`            |
 | `msg[].pallet`    | ID do Palete / Pallet ID                         | `String` ou `null`  |
 | `msg[].lastEntry` | Data da última entrada / Last entry date         | `Date` (YYYY-MM-DD) |
+| `msg[].lastUpdate` | Data e hora da última atualização da linha de saldo / Last update of the stock line | `DateTime` (YYYY-MM-DD HH:MM:SS) |
+| `msg[].costCenter` | Centro de custo do saldo (`null` se não houver) / Cost center of the stock line (`null` if none) | `String` ou `null` |
+| `msg[].expirationDate` | Validade do lote (`null` sem lote ou lote sem data) / Lot expiry date (`null` when no lot or no date) | `Date` (YYYY-MM-DD) ou `null` |
+| `msg[].manufacturingDate` | Fabricação do lote (`null` sem lote ou lote sem data) / Lot manufacturing date (`null` when no lot or no date) | `Date` (YYYY-MM-DD) ou `null` |
 
 > * **Status Code `200`**: Sucesso / Success
 > * **Status Code `400`**: Erro no conteúdo enviado / Bad Request
@@ -107,25 +111,34 @@ curl --location --request GET 'https://app.awmaterial.com.br/api/v2/saldo' \
             "serie": "",
             "lote": "",
             "pallet": null,
-            "lastEntry": "2024-06-28"
+            "lastEntry": "2024-06-28",
+            "lastUpdate": "2024-06-28 14:02:11",
+            "costCenter": null,
+            "expirationDate": null,
+            "manufacturingDate": null
         },
         {
             "company": "156",
-            "sku": "EX04413",
-            "barcode": "7898179500075",
-            "position": "CH1",
-            "warehouse": "CH1",
+            "sku": "PRD00015",
+            "barcode": "PRD00015",
+            "position": "AC2A003B01",
+            "warehouse": "ARM",
             "qaunt": "1.0000",
             "alocation": "0.0000",
-            "serie": "",
-            "lote": "",
-            "pallet": null,
-            "lastEntry": "2025-08-15"
+            "serie": "3000151B",
+            "lote": "L2401",
+            "pallet": 33051,
+            "lastEntry": "2026-11-25",
+            "lastUpdate": "2026-11-25 10:04:03",
+            "costCenter": "PROJETO-A",
+            "expirationDate": "2027-10-31",
+            "manufacturingDate": "2025-11-03"
         }
     ]
 }
 ```
-> O nome `qaunt` (com a grafia original) foi mantido para não quebrar integrações existentes. / The `qaunt` key keeps its original spelling for backward compatibility.
+> * O nome `qaunt` (com a grafia original) foi mantido para não quebrar integrações existentes. / The `qaunt` key keeps its original spelling for backward compatibility.
+> * `costCenter`, `expirationDate` e `manufacturingDate` foram adicionados em 2026-12. O modo simples lista todo o saldo, **inclusive lotes vencidos**: confira `expirationDate` antes de montar o pedido, ou use o [modo detalhado](#modo-detalhado--detailed-mode) com `"incluirVencidos": false`. / Added in 2026-12. Simple mode lists all stock, **expired lots included**: check `expirationDate`, or use detailed mode with `"incluirVencidos": false`.
 
 ---
 
