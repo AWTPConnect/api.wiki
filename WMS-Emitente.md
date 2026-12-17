@@ -30,6 +30,62 @@ Este endpoint é utilizado para a criação, atualização e consulta de emitent
 | `emitentes[].cidade` | Cidade (Opcional) / City (Optional) | `String` |
 | `emitentes[].estado` | UF do Estado (ex: 'SP') (Opcional) / State (e.g., 'SP') (Optional) | `String` |
 | `emitentes[].cep` | CEP, sem pontuação (Opcional) / Zip Code, no punctuation (Optional) | `String` |
+| `emitentes[].pais` | País em ISO-3 (ex.: `USA`, `DEU`). Fora do Brasil = exterior (Opcional, novo) / Country, ISO-3; non-Brazil = abroad (Optional, new) | `String` |
+| `emitentes[].estrangeiro` | `true` marca o emitente como do exterior (Opcional, novo) / `true` flags a foreign emitter (Optional, new) | `Boolean` |
+
+#### Emitente no exterior / Foreign emitter
+
+Novo em 2026-12-17. O emitente é tratado como **estrangeiro** quando vier `"estrangeiro": true` (aceita também `1`, `"S"`, `"SIM"`), `"estado": "EX"` ou um `pais` diferente de Brasil (`BR`, `BRA`, `BRASIL`). Segue a mesma regra do cadastro manual de Clientes/Fornecedores do WMS, que mostra o selo **Exterior**. A mesma regra vale para o bloco `cliente[]` da [API de Pedidos](WMS-Pedido-(Order)). / New on 2026-12-17. The emitter is **foreign** when `"estrangeiro": true`, `"estado": "EX"` or a non-Brazil `pais` is sent — same rule as the WMS client screen and the order `cliente[]` block.
+
+| Campo gravado / Stored field | Regra no exterior / Rule for foreign emitters |
+| --- | --- |
+| UF / State | Sempre `EX` / Always `EX` |
+| País / Country | Sigla enviada em `pais` (letras, até 3); sem `pais` = `EX` / `pais` as sent (letters, up to 3); none = `EX` |
+| Documento / Document | Letras e números, até 20 (sem CPF/CNPJ); vazio = `codigo` / Letters and digits, up to 20; empty = `codigo` |
+| CEP / Zip code | Livre, até 12 (ex.: `SW1A 1AA`); vazio = `00000000` / Free, up to 12; empty = `00000000` |
+| Número / Number | Vazio ou `0` = `S/N` / Empty or `0` = `S/N` |
+| Cidade / City | Vazia = `Exterior` / Empty = `Exterior` |
+| Inscrição estadual / State reg. | Não gravada / Not stored |
+
+Emitente brasileiro (sem nenhum desses sinais) é gravado exatamente como antes. / Brazilian emitters are stored exactly as before.
+
+**EXEMPLO — EMITENTE NO EXTERIOR / FOREIGN EMITTER EXAMPLE**
+```json
+{
+    "ambiente": "<ambiente>",
+    "emitentes": [
+        {
+            "idEmp": 1,
+            "codigo": 900001,
+            "tipo": "J",
+            "estrangeiro": true,
+            "pais": "USA",
+            "nome": "ACME LABORATORIES INC",
+            "doc": "98-7654321",
+            "endereco": "5th Avenue",
+            "nrEnd": "350",
+            "bairro": "Manhattan, NY",
+            "cep": "10118",
+            "cidade": "New York"
+        },
+        {
+            "idEmp": 1,
+            "codigo": 900002,
+            "tipo": "J",
+            "estado": "EX",
+            "pais": "DEU",
+            "nome": "BEISPIEL GMBH",
+            "doc": "",
+            "endereco": "Hauptstrasse",
+            "nrEnd": "",
+            "bairro": "Berlin",
+            "cep": "",
+            "cidade": "Berlin"
+        }
+    ]
+}
+```
+No segundo emitente, o documento é gravado como `900002`, o CEP como `00000000` e o número como `S/N`. / For the second emitter, document is stored as `900002`, zip as `00000000` and number as `S/N`.
 
 **EXEMPLO DE PAYLOAD / PAYLOAD EXAMPLE**
 ```json

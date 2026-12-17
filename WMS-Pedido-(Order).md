@@ -73,6 +73,80 @@ Montando pedido a partir do saldo? Veja o [fluxo do portal de pedidos](WMS-Fluxo
 >
 > Antes de 2026-12-02 a API gravava só o 1º lote da lista. / Before 2026-12-02 only the first lot of the list was stored.
 
+**Cliente do pedido / Order client** (`cliente[]`)
+
+Grava ou atualiza o cadastro do cliente (emitente) junto com o pedido. O `codigo` deve ser igual ao `idCli` do pedido. / Creates or updates the client record with the order. `codigo` must match the order `idCli`.
+
+| Campo / Field | Descrição / Description | Tipo / Type |
+| --- | --- | --- |
+| `codigo` | Código do cliente, igual ao `idCli` / Client code, same as `idCli` | `Integer` ou `String` |
+| `nome` | Razão social / Legal name | `String` |
+| `doc` | CPF/CNPJ (pontuação é removida). No exterior: Tax ID, VAT ou passaporte / CPF/CNPJ; abroad: Tax ID, VAT or passport | `String` |
+| `tipo` | `J` = Jurídica; outro ou vazio = Física / `J` = company; otherwise individual | `String` |
+| `ie` | Inscrição estadual (padrão `ISENTO`; ignorada no exterior) / State registration (default `ISENTO`; ignored abroad) | `String` |
+| `endereco`, `nrEnd`, `bairro`, `cidade`, `cep` | Endereço / Address | `String` |
+| `estado` | UF (ex.: `SP`). `EX` = exterior / State; `EX` = abroad | `String` |
+| `pais` | País em ISO-3 (ex.: `USA`, `DEU`). Fora do Brasil = exterior (novo) / Country, ISO-3; non-Brazil = abroad (new) | `String` |
+| `estrangeiro` | `true` marca o cliente como do exterior (novo) / `true` flags a foreign client (new) | `Boolean` |
+
+### Cliente no exterior / Foreign client
+
+Novo em 2026-12-17. O cliente é tratado como **estrangeiro** quando vier `"estrangeiro": true` (aceita também `1`, `"S"`, `"SIM"`), `"estado": "EX"` ou um `pais` diferente de Brasil (`BR`, `BRA`, `BRASIL`). Segue a mesma regra do cadastro manual de Clientes/Fornecedores do WMS, que mostra o selo **Exterior**. / New on 2026-12-17. The client is **foreign** when `"estrangeiro": true`, `"estado": "EX"` or a non-Brazil `pais` is sent — the same rule as the WMS client screen ("Exterior" badge).
+
+| Campo gravado / Stored field | Regra no exterior / Rule for foreign clients |
+| --- | --- |
+| UF / State | Sempre `EX` / Always `EX` |
+| País / Country | Sigla enviada em `pais` (letras, até 3); sem `pais` = `EX` / `pais` as sent (letters, up to 3); none = `EX` |
+| Documento / Document | Letras e números, até 20 (sem CPF/CNPJ); vazio = `codigo` do cliente / Letters and digits, up to 20; empty = client `codigo` |
+| CEP / Zip code | Livre, até 12 (ex.: `SW1A 1AA`); vazio = `00000000` / Free, up to 12; empty = `00000000` |
+| Número / Number | Vazio ou `0` = `S/N` / Empty or `0` = `S/N` |
+| Cidade / City | Vazia = `Exterior` / Empty = `Exterior` |
+| Inscrição estadual / State reg. | Não gravada / Not stored |
+
+Cliente brasileiro (sem nenhum desses sinais) é gravado exatamente como antes. / Brazilian clients are stored exactly as before.
+
+```json
+{
+    "ambiente": "<ambiente>",
+    "pedido": [
+        {
+            "idEmp": 1,
+            "nrPedido": "EXP-000123",
+            "idCli": 900001,
+            "nrPedidoErp": "EXP-000123",
+            "daPedido": "2026-12-17",
+            "daEntrega": "2026-12-22",
+            "obs": "Exportacao - cliente no exterior",
+            "qtdPc": 10,
+            "qtdSku": 1,
+            "itemPedido": [
+                {
+                    "seq": 1,
+                    "codItem": "PRD00001",
+                    "idUn": "UN",
+                    "lotes": [ { "lote": "L2401", "quantidade": 10 } ]
+                }
+            ],
+            "cliente": [
+                {
+                    "codigo": 900001,
+                    "tipo": "J",
+                    "estrangeiro": true,
+                    "pais": "USA",
+                    "nome": "ACME LABORATORIES INC",
+                    "doc": "98-7654321",
+                    "endereco": "5th Avenue",
+                    "nrEnd": "350",
+                    "bairro": "Manhattan, NY",
+                    "cep": "10118",
+                    "cidade": "New York"
+                }
+            ]
+        }
+    ]
+}
+```
+
 ### Validação de saldo / Stock validation
 
 * **Validação detalhada** (nova, 2026-11) — quando algum item traz `serie`, `idCcusto` ou `pallet` (ou `validaSaldoDetalhado: true`). Igual à tela de pedido do WMS: para cada item, saldo da chave SKU + depósito + lote + série + C.Custo (campo vazio = qualquer), só em posição liberada (fora de quarentena), descontando o já alocado e os outros pedidos abertos com a mesma chave; itens repetidos do mesmo pedido se somam. Lote **vencido** é recusado (salvo `permiteLoteVencido: true`) e lote **bloqueado** nunca passa. Com `pallet`, o pallet também precisa ter a quantidade.
